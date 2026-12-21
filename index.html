@@ -68,7 +68,7 @@ main{position:relative}
 @media(max-width:680px){.has-scenes .portal-stage{min-height:385px}.catalog-head{align-items:start}.catalog h2{font-size:clamp(1.85rem,8vw,3.2rem)}.back-room{padding:4px 7px;font-size:.72rem}.catalog-head p{font-size:.83rem}}
 @media(max-height:485px){.has-scenes .portal-stage{min-height:100svh}.portal-content{top:calc(38% + 74px)}.portal-stage .portal-visual{width:148px;top:38%}}
 /* Motion cues after the portfolio settles, independent of the zoom. */
-[data-scene=intro] .corner{animation:corner-beckon 2.1s .38s cubic-bezier(.38,0,.26,1) 2}
+[data-scene=intro] .corner{animation:corner-beckon 2.1s .38s cubic-bezier(.38,0,.26,1) infinite}
 @keyframes corner-beckon{
   0%,82%,100%{translate:0 0;rotate:0deg}
   37%{translate:5px -4px;rotate:6deg}
@@ -76,10 +76,10 @@ main{position:relative}
 [data-scene=gallery] .app{transition:transform .24s cubic-bezier(.2,.7,.3,1),border-color .2s,box-shadow .24s}
 [data-scene=gallery] .app .phone{transition:transform .26s cubic-bezier(.2,.7,.3,1)}
 [data-scene=gallery] .app .open>span:first-child{transition:color .2s;text-decoration:none}
-[data-scene=gallery] .app:focus-within{border-color:#bf775a}
+[data-scene=gallery] .open:focus-visible::after{outline-color:#a9bde1}
 [data-scene=gallery] .app:focus-within .open>span:first-child{color:#ffae8b}
 @media(hover:hover) and (pointer:fine){
-  [data-scene=gallery] .app:hover{transform:translateY(-5px);border-color:#bf775a;box-shadow:0 12px 28px #080c1680}
+  [data-scene=gallery] .app:hover{transform:translateY(-5px);box-shadow:0 12px 28px #080c1680}
   [data-scene=gallery] .app:hover .phone:first-child{transform:translateY(-3px) scale(1.015)}
   [data-scene=gallery] .app:hover .phone:last-child{transform:translateY(2px)}
   [data-scene=gallery] .app:hover .open>span:first-child{color:#ffae8b}
