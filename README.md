@@ -1,6 +1,6 @@
 # NanoDev Portfolio
 
-Static Arabic-first portfolio with an English view. No backend, build system, fonts, or third-party scripts. App links lead to the existing product pages, not the privacy documents.
+Static Arabic-first portfolio with an English view. No backend, build system, or third-party scripts. Cairo and Montserrat are self-hosted; the SIL Open Font License files are included. App links lead to the existing product pages, not the privacy documents.
 
 ## GitHub Pages
 
