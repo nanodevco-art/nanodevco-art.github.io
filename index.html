@@ -87,6 +87,108 @@ main{position:relative}
 @media(prefers-reduced-motion:reduce){
   [data-scene=gallery] .app:hover,[data-scene=gallery] .app:hover .phone{transform:none!important}
 }
+/* Product gallery: a pearl ribbon curves away on either side of the active app. */
+.has-ribbon .catalog{
+  color-scheme:light;color:#211c34;min-height:calc(100svh - 71px);
+  background:radial-gradient(ellipse at 11% 47%,#e6eaff 0,transparent 53%),radial-gradient(ellipse at 97% 69%,#ffdacf 0,transparent 57%),linear-gradient(142deg,#fdf9f4,#f2e9fa 59%,#fff5ec);
+  padding:clamp(52px,6vw,81px) 0 clamp(30px,4vw,58px);
+}
+.has-ribbon .catalog-head{
+  border-color:#31244b23;margin-bottom:clamp(17px,2vw,25px);
+  padding-bottom:clamp(15px,2vw,24px);
+}
+.has-ribbon .catalog .eyebrow{color:#6f4c82;letter-spacing:.03em}
+.has-ribbon .catalog-head p{color:#54495f;max-width:52ch}
+.has-ribbon .back-room{color:#392d49;border-color:#33234c37;background:#fff6}
+.has-ribbon .back-room:hover{background:#fff}
+.has-ribbon .catalog :is(button,a):focus-visible{outline-color:#693a8a}
+.ribbon-nav,.ribbon-caption,.ribbon-surface{display:none}
+.has-ribbon .ribbon-stage{
+  position:relative;isolation:isolate;margin-inline:calc((100% - 100vw)/2);
+  width:100vw;overflow:hidden;touch-action:pan-y pinch-zoom;--card-width:clamp(235px,29vw,396px);
+  background:radial-gradient(ellipse at 50% 63%,#a594d324,transparent 51%);
+}
+.has-ribbon .ribbon-surface{
+  display:block;position:absolute;width:100%;height:100%;inset:0;pointer-events:none;direction:ltr;
+}
+.has-ribbon :is(.ribbon-surface,.grid){
+  transform:translate(var(--ribbon-camera-x,0px),var(--ribbon-camera-y,0px)) scale(var(--ribbon-camera-scale,1)) rotate(var(--ribbon-camera-roll,0deg));transform-origin:50% 50%;
+}
+.has-ribbon .grid{
+  position:relative;display:block;height:clamp(327px,34vw,472px);
+  max-width:1400px;margin-inline:auto;perspective:1020px;
+}
+.has-ribbon .app,.has-ribbon[data-scene=transit] .app,.has-ribbon[data-scene=gallery] .app:hover{
+  position:absolute;top:49%;left:50%;width:var(--card-width);aspect-ratio:1.44;max-width:none;padding:5px;
+  border:1px solid #eae2fa;border-radius:18px;display:block;background:linear-gradient(150deg,#ffffff,#c2b5d4 50%,#fbf1ef 100%);
+  box-shadow:0 16px 42px #34235b49,0 1px 3px #34235b63,inset 0 0 0 1px #fff9;
+  cursor:pointer;overflow:hidden;transform-origin:center;opacity:var(--card-alpha,0);z-index:var(--card-z,1);visibility:var(--card-vis,hidden);
+  transform:translate(-50%,-50%) translate3d(var(--card-x,0px),var(--card-y,0px),0) rotateY(var(--card-yaw,0deg)) rotateZ(var(--card-roll,0deg)) scale(var(--card-scale,1));transition:none;
+}
+.has-ribbon .app[data-active]{cursor:auto}
+.has-ribbon .app[data-active] .tile{cursor:pointer}
+.has-ribbon .app .tile{width:100%;height:100%;aspect-ratio:auto;border-radius:13px;box-shadow:inset 0 0 0 1px #fff4}
+.has-ribbon .app:not([data-active]) .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#e8e1ff42,#ffe3e129);pointer-events:none}
+.has-ribbon .app-copy,.has-ribbon .app .open{display:none}
+.has-ribbon .phones{inset:7% 0;gap:clamp(10px,4.3cqw,22px)}
+.has-ribbon .phone{border-color:#1d1726;box-shadow:0 13px 24px #100d216b}
+.has-ribbon .ribbon-bottom{
+  display:grid;align-items:center;grid-template-columns:1fr auto;gap:14px;padding-top:clamp(13px,2.4vw,26px);
+  border-top:1px solid #31244b23;
+}
+.has-ribbon .ribbon-caption{display:block;min-width:0}
+.ribbon-kicker{display:flex;align-items:center;gap:8px;color:#634a75;font-size:.72rem;font-weight:780}
+.ribbon-number{direction:ltr;white-space:nowrap;color:#725782;font-variant-numeric:tabular-nums}
+.ribbon-divider{width:13px;height:1px;background:#9c87ad}
+.ribbon-caption h3{font-size:clamp(1.45rem,3.3vw,2.45rem);font-weight:800;line-height:1.22;margin:4px 0}
+.ribbon-caption p{font-size:.88rem;color:#584b65;margin:0}
+.ribbon-open{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:800;color:#3f2854;margin-top:7px;min-height:36px}
+.ribbon-open:hover{color:#773e83}
+.ribbon-open [aria-hidden]{transition:transform .2s}
+.ribbon-open:hover [aria-hidden]{transform:translate(2px,-2px)}
+.has-ribbon .ribbon-nav{display:grid;direction:ltr;align-items:center;grid-template-columns:auto auto auto;gap:9px}
+.ribbon-step{display:grid;place-items:center;width:44px;height:44px;border:1px solid #72578253;background:#fff8;color:#2e2140;border-radius:50%;cursor:pointer}
+.ribbon-step:not([aria-disabled=true]):hover{background:#fff;border-color:#725782}
+.ribbon-step[aria-disabled=true]{opacity:.37;cursor:default}
+[dir=rtl] .ribbon-nav{direction:rtl}
+[dir=rtl] .ribbon-step svg{rotate:180deg}
+.ribbon-step svg{width:18px;height:18px}
+.ribbon-selectors{display:flex;align-items:center;gap:1px}
+.ribbon-selector{border:0;background:none;display:grid;place-items:center;width:25px;height:44px;cursor:pointer;padding:0}
+.ribbon-selector::before{content:"";width:7px;height:7px;background:#8d79a1;border-radius:20px;transition:width .2s,background .2s}
+.ribbon-selector[aria-current=true]::before{width:19px;background:#634078}
+.ribbon-selector:hover::before{background:#634078}
+@media(max-width:680px){
+  .has-ribbon .catalog{padding-top:max(55px,env(safe-area-inset-top));min-height:calc(100svh - 68px)}
+  .has-ribbon .catalog-head{display:block;margin-bottom:10px}
+  .has-ribbon .catalog-head .back-room{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));min-height:36px}
+  .has-ribbon .ribbon-stage{--card-width:clamp(186px,62vw,320px)}
+  .has-ribbon .grid{height:clamp(212px,67vw,360px)}
+  .has-ribbon .app,.has-ribbon[data-scene=transit] .app,.has-ribbon[data-scene=gallery] .app:hover{padding:4px;border-radius:13px}
+  .has-ribbon .app .tile{border-radius:9px}
+  .has-ribbon .ribbon-bottom{grid-template-columns:1fr}
+  .has-ribbon .ribbon-nav{grid-row:1;justify-content:center}
+  .has-ribbon .ribbon-caption{text-align:center;min-height:117px}
+  .ribbon-kicker{justify-content:center}
+  .ribbon-caption p{font-size:.83rem}
+  .ribbon-divider{width:10px}
+}
+@media(min-width:681px) and (max-height:930px){
+  .has-ribbon .catalog{padding-top:clamp(53px,6.8svh,64px);padding-bottom:25px}
+  .has-ribbon .catalog-head{padding-bottom:16px;margin-bottom:15px}
+  .has-ribbon .catalog h2{font-size:clamp(2.1rem,5.6svh,3.7rem)}
+  .has-ribbon .grid{height:clamp(230px,calc(100svh - 382px),436px)}
+  .has-ribbon .ribbon-stage{--card-width:clamp(212px,min(29vw,46svh),367px)}
+  .has-ribbon .ribbon-bottom{padding-top:13px}
+  .has-ribbon .ribbon-caption h3{font-size:clamp(1.45rem,4.2svh,2.15rem)}
+}
+@media(max-width:680px) and (max-height:760px){
+  .has-ribbon .grid{height:clamp(177px,calc(100svh - 385px),259px)}
+  .has-ribbon .ribbon-stage{--card-width:clamp(173px,57vw,272px)}
+  .has-ribbon .catalog-head{margin-bottom:6px;padding-bottom:12px}
+  .has-ribbon .ribbon-bottom{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.has-ribbon .app{transform:translate(-50%,-50%) translate3d(var(--card-x,0px),var(--card-y,0px),0) rotateY(var(--card-yaw,0deg)) rotateZ(var(--card-roll,0deg)) scale(var(--card-scale,1))!important}}
 </style>
 </head>
 <body id="top">
@@ -114,6 +216,24 @@ main{position:relative}
 <div class="wrap">
 <div class="catalog-head"><div><span class="eyebrow" data-en="From NanoDev Studio">من استوديو NanoDev</span><h2 id="apps-title" tabindex="-1" data-en="The app library">مكتبة التطبيقات</h2><p data-en="Explore the apps made by our studio.">تصفّح تطبيقاتنا وافتح الصفحة الخاصة بكل تطبيق.</p></div><a href="#top" class="back-room"><span data-en="Back to entrance">العودة للمدخل</span><span aria-hidden="true">↑</span></a></div>
 
+<div class="ribbon-stage">
+<svg class="ribbon-surface" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="pearl-front" x1="0" x2="1" y1="0" y2=".33"><stop stop-color="#77c1e7"/><stop offset=".17" stop-color="#b8b8f0"/><stop offset=".35" stop-color="#f6bedc"/><stop offset=".52" stop-color="#ddd0f7"/><stop offset=".69" stop-color="#a6c4f4"/><stop offset=".85" stop-color="#f4c8df"/><stop offset="1" stop-color="#ffce9d"/></linearGradient>
+<linearGradient id="pearl-return" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#e2a2c7"/><stop offset=".25" stop-color="#c1adf0"/><stop offset=".57" stop-color="#ffdbb5"/><stop offset=".82" stop-color="#d7c2f0"/><stop offset="1" stop-color="#a8d8f5"/></linearGradient>
+<linearGradient id="pearl-sheen" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".08" stop-color="#fff" stop-opacity=".48"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".76" stop-color="#4f2e92" stop-opacity=".08"/><stop offset=".98" stop-color="#4d2a76" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity=".63"/></linearGradient>
+<linearGradient id="pearl-glint" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".25" stop-color="#fff" stop-opacity=".75"/><stop offset=".71" stop-color="#fff" stop-opacity=".52"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+<filter id="pearl-shadow" x="-15%" y="-70%" width="130%" height="260%"><feDropShadow dx="0" dy="12" stdDeviation="17" flood-color="#493275" flood-opacity=".19"/></filter>
+<path id="pearl-face" d="M-130 59C89 77 145 135 343 154C508 170 591 131 752 134C962 138 1088 229 1290 212C1386 204 1467 153 1570 132L1570 267C1472 285 1400 335 1290 340C1076 349 951 263 752 264C595 265 518 303 342 282C137 258 63 219-130 195Z"/>
+</defs>
+<path d="M-156 410C90 488 349 357 584 362C804 367 1000 481 1295 385C1473 327 1495 245 1421 231C1528 231 1625 305 1458 403C1307 492 1157 489 1024 458C844 417 761 387 597 400C359 419 119 531-156 469Z" fill="url(#pearl-return)" opacity=".79"/>
+<path d="M-111 83C-22 57 4 23 102 21C319 16 383 110 578 102C743 95 861 10 1038 11C1259 15 1367 100 1554 49L1554 104C1353 160 1222 58 1038 69C872 77 753 155 579 161C382 169 302 66 99 73C26 76-22 124-111 142Z" fill="url(#pearl-return)" opacity=".66"/>
+<path d="M-105 86C-29 57 3 28 103 24C314 18 386 114 578 106C748 99 866 13 1038 14C1258 18 1367 103 1563 49" fill="none" stroke="url(#pearl-glint)" stroke-width="2"/>
+<use href="#pearl-face" fill="url(#pearl-front)" filter="url(#pearl-shadow)"/>
+<use href="#pearl-face" fill="url(#pearl-sheen)"/>
+<path d="M-130 61C89 79 145 137 343 156C508 172 591 133 752 136C962 140 1088 231 1290 214C1386 206 1467 155 1570 134" fill="none" stroke="url(#pearl-glint)" stroke-width="2"/>
+<path d="M-130 193C63 217 137 256 342 280C518 301 595 263 752 262C951 261 1076 347 1290 338C1400 333 1472 283 1570 265" fill="none" stroke="url(#pearl-glint)" stroke-width="2"/>
+</svg>
 <div class="grid">
 <!-- Add a new app card here. The shortcut navigation follows the cards. -->
 <article class="app" data-app="minhaj"><div class="tile" aria-hidden="true"><div class="phones"><img class="phone" src="./media/minhaj-ar-1.webp" data-ar-image="./media/minhaj-ar-1.webp" data-en-image="./media/minhaj-ar-1.webp" alt="" loading="eager" decoding="async"><img class="phone" src="./media/minhaj-ar-2.webp" data-ar-image="./media/minhaj-ar-2.webp" data-en-image="./media/minhaj-ar-2.webp" alt="" loading="eager" decoding="async"></div></div><div class="app-copy">
@@ -140,6 +260,21 @@ main{position:relative}
 <p data-en="Set medication reminders and log your doses.">اضبط تذكيرات الأدوية وسجّل جرعاتك.</p>
 </div><a class="open" href="https://nanodevco-art.github.io/awjaee-legal/app/" data-ar-url="https://nanodevco-art.github.io/awjaee-legal/app/" data-en-url="https://nanodevco-art.github.io/awjaee-legal/app/en/" aria-label="صفحة أوجاعي" data-en-label="Open Awjaee"><span data-en="Explore app">استكشف التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
+</div>
+</div>
+<div class="ribbon-bottom">
+  <div class="ribbon-caption">
+    <div class="ribbon-copy" aria-live="polite" aria-atomic="true">
+      <div class="ribbon-kicker"><span class="ribbon-number"></span><span class="ribbon-divider" aria-hidden="true"></span><span class="ribbon-category"></span></div>
+      <h3 class="ribbon-name"></h3><p class="ribbon-description"></p>
+    </div>
+    <a class="ribbon-open"><span data-en="Explore app">استكشف التطبيق</span><span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="ribbon-nav" role="group" aria-label="تصفّح التطبيقات" data-en-label="Browse apps">
+    <button class="ribbon-step" data-step="-1" type="button" aria-label="التطبيق السابق" data-en-label="Previous app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+    <div class="ribbon-selectors"></div>
+    <button class="ribbon-step" data-step="1" type="button" aria-label="التطبيق التالي" data-en-label="Next app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+  </div>
 </div>
 </div>
 </section>
@@ -188,6 +323,166 @@ main{position:relative}
   let frame = 0;
   let touch = null;
   let wheelAt = -Infinity;
+  let wheelCaptured = false;
+  const ribbon = apps.querySelector('.ribbon-stage');
+  const deck = ribbon.querySelector('.grid');
+  const caption = apps.querySelector('.ribbon-caption');
+  const ribbonLink = apps.querySelector('.ribbon-open');
+  const selectors = apps.querySelector('.ribbon-selectors');
+  const ribbonNav = apps.querySelector('.ribbon-nav');
+  const stepButtons = [...ribbonNav.querySelectorAll('[data-step]')];
+  let activeCard = 0;
+  let ribbonX = 0;
+  let ribbonFrame = 0;
+  let deckWidth = 0;
+  // Each neighboring pair has its own reversible movement along the ribbon.
+  // Offsets are zero at either stop, including when reversing or skipping a card.
+  const ribbonCurves = [
+    { x: 13, y: -7, yaw: 8, roll: 2, depth: -.035, zoom: .016, camera: -.55 }, // glide around the bend
+    { x: -9, y: -28, yaw: -13, roll: -3, depth: -.02, zoom: .17, camera: -2.2 }, // lift toward the viewer
+    { x: 17, y: 22, yaw: 19, roll: 5.5, depth: -.04, zoom: .06, camera: 1.45 }, // dip into the next loop
+  ];
+  const buttons = cards.map((card, i) => {
+    const button = document.createElement('button');
+    button.className = 'ribbon-selector';
+    button.type = 'button';
+    button.addEventListener('click', () => selectCard(i));
+    selectors.append(button);
+    card.setAttribute('aria-hidden', 'true');
+    card.addEventListener('click', () => {
+      if (activeCard !== i) selectCard(i);
+      else ribbonLink.click();
+    });
+    return button;
+  });
+
+  function updateRibbonCaption() {
+    const card = cards[activeCard];
+    if (!card) return;
+    const title = card.querySelector('h3').textContent;
+    const link = card.querySelector('.open');
+    caption.querySelector('.ribbon-number').textContent = String(activeCard + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+    caption.querySelector('.ribbon-category').textContent = card.querySelector('.category').textContent;
+    caption.querySelector('.ribbon-name').textContent = title;
+    caption.querySelector('.ribbon-description').textContent = card.querySelector('.app-copy p').textContent;
+    ribbonLink.href = link.href;
+    ribbonLink.setAttribute('aria-label', link.getAttribute('aria-label'));
+    ribbon.dataset.activeIndex = String(activeCard);
+    cards.forEach((entry, i) => {
+      entry.toggleAttribute('data-active', i === activeCard);
+      buttons[i].setAttribute('aria-label', entry.querySelector('h3').textContent);
+      if (i === activeCard) buttons[i].setAttribute('aria-current', 'true');
+      else buttons[i].removeAttribute('aria-current');
+    });
+    stepButtons[0].setAttribute('aria-disabled', String(activeCard === 0));
+    stepButtons[1].setAttribute('aria-disabled', String(activeCard === cards.length - 1));
+  }
+
+  function paintRibbon() {
+    if (!deckWidth) return;
+    const mobile = deckWidth <= 680;
+    const dir = root.dir === 'rtl' ? -1 : 1;
+    const distance = mobile ? deckWidth * .49 : Math.min(deckWidth * .35, 430);
+    const edge = Math.floor(ribbonX);
+    const arc = Math.sin(Math.PI * (ribbonX - edge));
+    const curve = ribbonCurves[edge % ribbonCurves.length];
+    const viewArc = arc * arc * (mobile ? .72 : 1);
+    ribbon.style.setProperty('--ribbon-camera-scale', (1 - curve.zoom * viewArc).toFixed(4));
+    ribbon.style.setProperty('--ribbon-camera-x', (dir * curve.x * viewArc * .6).toFixed(1) + 'px');
+    ribbon.style.setProperty('--ribbon-camera-y', (-curve.y * viewArc * .4).toFixed(1) + 'px');
+    ribbon.style.setProperty('--ribbon-camera-roll', (dir * curve.camera * viewArc).toFixed(2) + 'deg');
+    for (const [i, card] of cards.entries()) {
+      const offset = i - ribbonX;
+      const depth = Math.abs(offset);
+      const x = dir * Math.sign(offset) * distance * (depth < 1 ? depth : 1 + (depth - 1) * .57);
+      const lean = clamp(depth);
+      const restingRoll = [0, -1.1, 1.25, -.7][i % 4] * (1 - lean);
+      const motionWeight = arc * clamp(1.35 - depth) * (mobile ? .65 : 1);
+      card.style.setProperty('--card-x', (x + dir * curve.x * motionWeight).toFixed(1) + 'px');
+      card.style.setProperty('--card-y', (9 * lean + Math.sign(x) * 17 * lean + curve.y * motionWeight).toFixed(1) + 'px');
+      card.style.setProperty('--card-yaw', (Math.sign(x) * -32 * lean + dir * curve.yaw * motionWeight).toFixed(1) + 'deg');
+      card.style.setProperty('--card-roll', (Math.sign(x) * 6 * lean + dir * (restingRoll + curve.roll * motionWeight)).toFixed(1) + 'deg');
+      card.style.setProperty('--card-scale', (1 - .28 * lean - .16 * clamp(depth - 1) + curve.depth * motionWeight).toFixed(3));
+      card.style.setProperty('--card-alpha', (1 - .19 * lean - .81 * clamp((depth - 1) / 1.45)).toFixed(3));
+      card.style.setProperty('--card-z', String(Math.round(100 - depth * 20)));
+      card.style.setProperty('--card-vis', depth < 2.45 ? 'visible' : 'hidden');
+    }
+  }
+
+  function selectCard(index, immediate = false) {
+    if (!cards.length) return false;
+    const next = Math.min(cards.length - 1, Math.max(0, index));
+    if (next === activeCard && !immediate) return false;
+    cancelAnimationFrame(ribbonFrame);
+    activeCard = next;
+    updateRibbonCaption();
+    if (immediate || motion.matches) {
+      ribbonX = next;
+      ribbonFrame = 0;
+      paintRibbon();
+      return true;
+    }
+    const from = ribbonX;
+    const started = performance.now();
+    const isWideBend = Math.min(from, next) < 2 && Math.max(from, next) > 1;
+    function slide(now) {
+      const t = clamp((now - started) / (isWideBend ? 660 : 510));
+      ribbonX = from + (next - from) * (1 - (1 - t) ** 3);
+      paintRibbon();
+      ribbonFrame = t < 1 ? requestAnimationFrame(slide) : 0;
+    }
+    ribbonFrame = requestAnimationFrame(slide);
+    return true;
+  }
+
+  function resizeRibbon() {
+    const measured = deck.clientWidth;
+    if (measured) deckWidth = measured;
+    paintRibbon();
+  }
+  root.classList.add('has-ribbon');
+  updateRibbonCaption();
+  new ResizeObserver(resizeRibbon).observe(deck);
+  resizeRibbon();
+  toggle.addEventListener('click', () => { updateRibbonCaption(); paintRibbon(); });
+  motion.addEventListener('change', () => selectCard(activeCard, true));
+  for (const button of stepButtons) {
+    button.addEventListener('click', () => selectCard(activeCard + Number(button.dataset.step)));
+  }
+  let horizontalSwipeAt = -Infinity;
+  let horizontalTouch = null;
+  ribbon.addEventListener('touchstart', event => {
+    const finger = event.touches[0];
+    horizontalTouch = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY } : null;
+  }, { passive: true });
+  ribbon.addEventListener('touchend', event => {
+    if (!horizontalTouch || !event.changedTouches.length || scene !== 'gallery') return;
+    const finger = event.changedTouches[0];
+    const dx = finger.clientX - horizontalTouch.x;
+    const dy = finger.clientY - horizontalTouch.y;
+    horizontalTouch = null;
+    if (Math.abs(dx) > 38 && Math.abs(dx) > 1.4 * Math.abs(dy)) {
+      horizontalSwipeAt = performance.now();
+      selectCard(activeCard + Math.sign(dx) * (root.dir === 'rtl' ? 1 : -1));
+    }
+  }, { passive: true });
+  ribbon.addEventListener('click', event => {
+    if (performance.now() - horizontalSwipeAt < 300) { event.preventDefault(); event.stopPropagation(); }
+  }, true);
+
+  ribbonNav.addEventListener('keydown', event => {
+    const { key } = event;
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return;
+    event.preventDefault();
+    const right = root.dir === 'rtl' ? -1 : 1;
+    selectCard(key === 'Home' ? 0 : key === 'End' ? cards.length - 1 : activeCard + (key === 'ArrowRight' ? right : -right));
+  });
+
+  function galleryStep(delta) {
+    if (scene !== 'gallery' || window.scrollY > 2 || !delta) return false;
+    return selectCard(activeCard + Math.sign(delta));
+  }
+
 
   function showScene(next) {
     scene = next;
@@ -217,24 +512,20 @@ main{position:relative}
     opening.setAttribute('height', half * 2);
     opening.setAttribute('rx', size * scale * .066 * fadeIn);
 
-    cards.slice(0, 2).forEach((card, i) => {
-      const remaining = 1 - ease(clamp((p - (.30 + i * .045)) / .49));
-      const sign = (root.dir === 'rtl' ? -1 : 1) * (i ? -1 : 1);
-      card.style.setProperty('--deck-x', (w > 680 ? sign * 48 * remaining : 0) + 'px');
-      card.style.setProperty('--deck-y', (25 * remaining) + 'px');
-      card.style.setProperty('--deck-angle', (w > 680 ? sign * 5 * remaining : 0) + 'deg');
-    });
+
   }
   function complete(next, focus) {
     cancelAnimationFrame(frame);
     frame = 0;
     target = null;
     showScene(next);
+    resizeRibbon();
     stage.removeAttribute('style');
     if (focus) (next === 'gallery' ? document.getElementById('apps-title') : chapter.querySelector('.enter')).focus({ preventScroll: true });
   }
   function change(next, focus = false) {
     if (target || next === scene) return;
+    if (next === 'gallery') selectCard(0, true);
     if (next === 'intro' && location.hash === '#apps') history.replaceState(null, '', '#top');
     if (motion.matches) {
       complete(next, focus);
@@ -244,6 +535,7 @@ main{position:relative}
     const entering = next === 'gallery';
     target = next;
     showScene('transit');
+    resizeRibbon();
     window.scrollTo(0, 0);
     const geometry = { w: stage.clientWidth, h: stage.clientHeight, size: visual.offsetWidth, cy: parseFloat(getComputedStyle(visual).top) };
     paint(entering ? 0 : 1, geometry);
@@ -263,14 +555,26 @@ main{position:relative}
     return null;
   }
   window.addEventListener('wheel', event => {
-    const now = performance.now();
-    const recent = now - wheelAt < 130;
-    wheelAt = now;
     if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-    const next = directionTarget(event.deltaY);
-    if (target || next || (recent && window.scrollY <= 2 && now < transitionEnd + 170)) {
+    const now = performance.now();
+    const recent = now - wheelAt < 135;
+    wheelAt = now;
+    if (!recent) wheelCaptured = false;
+    if (target || wheelCaptured || (recent && window.scrollY <= 2 && now < transitionEnd + 170)) {
       if (event.cancelable) event.preventDefault();
-      if (next) { change(next); transitionEnd = now + (motion.matches ? 0 : 820); }
+      return;
+    }
+    if (galleryStep(event.deltaY)) {
+      wheelCaptured = true;
+      if (event.cancelable) event.preventDefault();
+      return;
+    }
+    const next = directionTarget(event.deltaY);
+    if (next) {
+      wheelCaptured = true;
+      if (event.cancelable) event.preventDefault();
+      change(next);
+      transitionEnd = now + (motion.matches ? 0 : 820);
     }
   }, { passive: false });
   let transitionEnd = -Infinity;
@@ -282,8 +586,10 @@ main{position:relative}
     if (!touch || event.touches.length !== 1) return;
     const finger = event.touches[0];
     const delta = touch.y - finger.clientY;
-    const next = Math.abs(delta) >= 7 && Math.abs(delta) > Math.abs(finger.clientX - touch.x) && directionTarget(delta);
-    if (next || target || touch.captured) {
+    const vertical = Math.abs(delta) >= 12 && Math.abs(delta) > 1.25 * Math.abs(finger.clientX - touch.x);
+    const stepped = vertical && !touch.captured && galleryStep(delta);
+    const next = vertical && !stepped && !touch.captured && directionTarget(delta);
+    if (stepped || next || target || touch.captured) {
       if (event.cancelable) event.preventDefault();
       touch.captured = true;
       if (next) change(next);
@@ -297,6 +603,9 @@ main{position:relative}
     const down = ['ArrowDown', 'PageDown', 'End'].includes(event.key) || (event.code === 'Space' && !event.shiftKey);
     const up = ['ArrowUp', 'PageUp', 'Home'].includes(event.key) || (event.code === 'Space' && event.shiftKey);
     if (!down && !up) return;
+    if (event.defaultPrevented) return;
+    if (event.repeat && scene === 'gallery' && window.scrollY <= 2) { event.preventDefault(); return; }
+    if (!target && ['ArrowDown', 'ArrowUp'].includes(event.key) && galleryStep(down ? 1 : -1)) { event.preventDefault(); return; }
     const next = directionTarget(down ? 1 : -1);
     if (target || next) { event.preventDefault(); if (next && !event.repeat) change(next, true); }
   });
@@ -305,12 +614,13 @@ main{position:relative}
     if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const next = link.hash === '#apps' ? 'gallery' : 'intro';
-    if (link.classList.contains('skip')) { complete('gallery', true); window.scrollTo(0, 0); }
+    if (link.classList.contains('skip')) { selectCard(0, true); complete('gallery', true); window.scrollTo(0, 0); }
     else if (next === scene) window.scrollTo(0, 0);
     else change(next, true);
   });
   window.addEventListener('hashchange', () => {
     if (location.hash === '#apps' || location.hash === '#top') {
+      if (location.hash === '#apps') selectCard(0, true);
       complete(location.hash === '#apps' ? 'gallery' : 'intro', false);
       window.scrollTo(0, 0);
     }
@@ -318,6 +628,7 @@ main{position:relative}
   motion.addEventListener('change', () => { if (target) complete(target, false); });
   root.classList.add('has-scenes');
   showScene(scene);
+  resizeRibbon();
   root.classList.add('js');
 })();
 </script>
