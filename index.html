@@ -13,16 +13,16 @@
 *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--coal);color:var(--paper);font:400 1rem/1.73 Cairo,Tahoma,Arial,sans-serif}html[lang=en] body,.brand,h1,.studio-index,[lang=en]#language{font-family:Montserrat,Cairo,Arial,sans-serif}[lang=ar]#language{font-family:Cairo,Arial,sans-serif}
 a{color:inherit;text-decoration:none}button{color:inherit;font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 72px));margin-inline:auto}.skip{position:absolute;inset-inline-start:14px;top:-80px;z-index:5;background:var(--paper);color:var(--coal);padding:8px}.skip:focus{top:8px}
 header{background:#151412}header .wrap{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.08rem;font-weight:800;letter-spacing:-.05em}.brand img{width:25px;height:25px}.header-nav{display:flex;align-items:center;gap:20px;font-size:.88rem}.header-nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.header-nav button{display:none;background:none;border:1px solid #584a40;border-radius:5px;padding:3px 12px;cursor:pointer}.js .header-nav button{display:block}
-.portal-chapter{background:#151412}.portal-stage{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;min-height:530px;height:min(77vh,690px);height:min(77svh,690px);background:radial-gradient(ellipse at 50% 42%,#302118 0%,#1d1915 36%,#151412 71%)}.has-portal .portal-chapter{height:calc(min(77svh,690px) + clamp(700px,105svh,1050px));min-height:calc(530px + clamp(700px,105svh,1050px))}.has-portal .portal-stage{position:sticky;top:0}
+.portal-chapter{background:#151412}.portal-stage{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;min-height:530px;height:min(77vh,690px);height:min(77svh,690px);background:radial-gradient(ellipse at 50% 42%,#302118 0%,#1d1915 36%,#151412 71%)}
 .portal-grid{position:absolute;inset:1px 0 0;pointer-events:none;background:linear-gradient(90deg,#a1765629 1px,transparent 1px) center/54px 54px,linear-gradient(#a1765629 1px,transparent 1px) center/54px 54px;mask-image:radial-gradient(ellipse at 50% 41%,#000 0%,transparent 66%);opacity:var(--copy,1)}
 .portal-grid::after{content:"";position:absolute;width:min(74vw,760px);height:1px;inset-inline-start:50%;top:42%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#bd947248,transparent)}
-.portal-visual{width:clamp(155px,21vw,222px);height:auto;aspect-ratio:1;position:absolute;inset:42% auto auto 50%;transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:center;opacity:var(--door,1);pointer-events:none;z-index:-1}.portal-visual svg{width:100%;height:100%;overflow:visible}.portal-visual .rib{transform:scale(var(--depth,1));transform-origin:center}.portal-content{position:absolute;inset-inline:12px;top:calc(42% + clamp(78px,10.5vw,118px));text-align:center;opacity:var(--copy,1);transform:translateY(var(--drift,0px));z-index:1}.portal-content:focus-within{opacity:1;transform:none}.eyebrow{display:block;margin:0 0 6px;color:var(--ember);font-weight:650;font-size:.82rem}.portal-content h1{font-size:clamp(3rem,7vw,5.65rem);line-height:.99;letter-spacing:-.067em;margin:0;font-weight:800}.portal-content p{max-width:39ch;margin:12px auto 13px;color:var(--quiet);font-size:.91rem}.enter{display:inline-flex;gap:9px;align-items:center;padding:7px 13px;border:1px solid #775841;border-radius:5px;font-weight:700;font-size:.82rem;background:#211a15}.enter:hover{background:#37271c}.enter span:last-child{color:#ff9263}.studio-index{position:absolute;inset-inline-start:max(18px,calc((100vw - 1120px)/2));bottom:20px;color:#b3a18f;font-size:.64rem;letter-spacing:.13em;opacity:var(--copy,1)}
+.portal-visual{width:clamp(155px,21vw,222px);height:auto;aspect-ratio:1;position:absolute;inset:42% auto auto 50%;transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:center;opacity:var(--door,1);pointer-events:none;z-index:-1}.portal-visual svg{width:100%;height:100%;overflow:visible}.portal-visual .rib{transform:scale(var(--depth,1));transform-origin:center}.portal-content{position:absolute;inset-inline:12px;top:calc(42% + clamp(78px,10.5vw,118px));text-align:center;opacity:var(--copy,1);transform:translateY(var(--drift,0px));z-index:1}.eyebrow{display:block;margin:0 0 6px;color:var(--ember);font-weight:650;font-size:.82rem}.portal-content h1{font-size:clamp(3rem,7vw,5.65rem);line-height:.99;letter-spacing:-.067em;margin:0;font-weight:800}.portal-content p{max-width:39ch;margin:12px auto 13px;color:var(--quiet);font-size:.91rem}.enter{display:inline-flex;gap:9px;align-items:center;padding:7px 13px;border:1px solid #775841;border-radius:5px;font-weight:700;font-size:.82rem;background:#211a15}.enter:hover{background:#37271c}.enter span:last-child{color:#ff9263}.studio-index{position:absolute;inset-inline-start:max(18px,calc((100vw - 1120px)/2));bottom:20px;color:#b3a18f;font-size:.64rem;letter-spacing:.13em;opacity:var(--copy,1)}
 .catalog{color:#241e19;background:var(--paper);padding:clamp(42px,7vw,100px) 0 70px}.catalog-head{margin-bottom:25px}.catalog h2{font-size:clamp(2.25rem,6vw,4.5rem);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.029em}.catalog-head p{color:#655950;margin:10px 0 0}.catalog .eyebrow{color:#8b3c22}.appnav{display:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,5vw,72px);row-gap:42px;align-items:start}.app{position:relative;min-width:0}.app[data-app=minhaj]{--mat:#1d483a;--art:#b7c8a5;--art2:#70957b;--tint:#32624b}.app[data-app=salarino]{--mat:#233b53;--art:#b4d6dc;--art2:#6c9ea9;--tint:#325875}.app[data-app=classbell]{--mat:#503c67;--art:#e0c5ea;--art2:#aa82bc;--tint:#735684}.app[data-app=awjaee]{--mat:#673a38;--art:#f6cbb7;--art2:#d28f80;--tint:#935853}
 .tile{display:grid;overflow:hidden;border-radius:13px;aspect-ratio:1.63;background:var(--mat);color:var(--art);position:relative;isolation:isolate;place-items:center}.tile svg{display:block;width:100%;height:100%;transition:transform .42s cubic-bezier(.2,.7,.3,1)}.app:hover .tile svg,.app:focus-within .tile svg{transform:scale(1.045)}.art-outline{fill:none;stroke:var(--art);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.art-muted{fill:none;stroke:var(--art2);stroke-width:1;opacity:.8}.art-fill{fill:var(--tint);stroke:var(--art2);stroke-width:1.4}.art-dot{fill:var(--art)}
 .app-copy{margin:13px 0 0;padding-inline-end:54px}.category{font-size:.73rem;font-weight:750;color:#77462e}.app h3{font-size:clamp(1.45rem,3.5vw,2.25rem);line-height:1.32;margin:2px 0 4px;font-weight:800}.app p{margin:0;color:#5d5147;font-size:.91rem;line-height:1.6}.open{position:static}.open::after{content:"";position:absolute;inset:0;border-radius:13px}.open:focus-visible::after{outline:2px solid #9c4522;outline-offset:6px}.open>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.app-arrow{position:absolute;inset-inline-end:0;bottom:10px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #c6b8a9;color:#773a20;border-radius:50%;transition:background-color .23s,color .23s}.app-arrow svg{width:19px;height:19px}.app:hover .app-arrow,.app:focus-within .app-arrow{background:#572f20;color:#fff6eb;border-color:#572f20}
 footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:23px 0;color:var(--quiet);font-size:.86rem}
-@media(max-width:680px){.wrap{width:calc(100% - 36px)}header .wrap{min-height:62px}.header-nav{gap:12px}.portal-stage{min-height:465px;height:75svh}.has-portal .portal-chapter{height:calc(75svh + 650px);min-height:1115px}.portal-content{top:calc(42% + 76px)}.portal-content p{max-width:34ch;font-size:.85rem;margin:9px auto 12px}.studio-index{font-size:.57rem;bottom:12px}.grid{grid-template-columns:1fr;row-gap:30px}.app:nth-child(even){margin-top:0}.tile{aspect-ratio:1.7}.app-arrow{bottom:6px;width:34px;height:34px}.catalog{padding:42px 0 48px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.has-portal .portal-chapter{height:auto;min-height:0}.has-portal .portal-stage{position:relative}.portal-visual{transform:translate(-50%,-50%);opacity:1}.portal-content,.studio-index,.portal-grid{opacity:1;transform:none}}
+@media(max-width:680px){.wrap{width:calc(100% - 36px)}header .wrap{min-height:62px}.header-nav{gap:12px}.portal-stage{min-height:465px;height:75svh}.portal-content{top:calc(42% + 76px)}.portal-content p{max-width:34ch;font-size:.85rem;margin:9px auto 12px}.studio-index{font-size:.57rem;bottom:12px}.grid{grid-template-columns:1fr;row-gap:30px}.app:nth-child(even){margin-top:0}.tile{aspect-ratio:1.7}.app-arrow{bottom:6px;width:34px;height:34px}.catalog{padding:42px 0 48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.portal-visual{transform:translate(-50%,-50%);opacity:1}.portal-content,.studio-index,.portal-grid{opacity:1;transform:none}}
 /* Product gallery */
 .grid{column-gap:clamp(18px,3.2vw,48px);row-gap:clamp(21px,4vw,46px);align-items:stretch}
 .app{container-type:inline-size;display:flex;flex-direction:column;background:#fcf8f1;border:1px solid #ded3c6;border-radius:17px;padding:9px;box-shadow:0 5px 20px #4a33200a}
@@ -35,6 +35,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:cen
 .app-arrow{inset-inline-end:19px;bottom:20px}
 .open:focus-visible::after{outline-offset:3px}
 @media(max-width:680px){.grid{gap:22px}.app{padding:7px}.tile{aspect-ratio:1.42}.app-copy{padding-inline-end:53px}.app-arrow{inset-inline-end:14px;bottom:15px}}
+
+/* The entrance overlays the real gallery, not a second, mock gallery. */
+main{position:relative}
+.has-scenes[data-scene=intro] .catalog,.has-scenes[data-scene=intro] footer,
+.has-scenes[data-scene=gallery] .portal-chapter{display:none}
+.has-scenes .portal-stage{height:calc(100svh - 72px);min-height:390px}
+.has-scenes[data-scene=transit] .portal-chapter{position:absolute;inset:0 0 auto;z-index:3;background:none;pointer-events:none}
+.has-scenes[data-scene=transit] .portal-stage{background:none}
+.portal-curtain{display:none;position:absolute;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+[data-scene=transit] .portal-curtain{display:block}
+.portal-visual .corner{transform-box:fill-box;transform-origin:center;transform:translate(var(--ember-x,0px),var(--ember-y,0px)) rotate(var(--ember-turn,0deg));opacity:var(--ember-alpha,1)}
+.portal-stage .portal-visual{transform:translate(-50%,-50%) translateY(var(--aim,0px)) scale(var(--zoom,1))}
+.portal-content .enter{border-color:#99694e}
+.catalog{color-scheme:light;background:linear-gradient(180deg,#ede0d1 0%,#f6f0e7 235px,#f6f0e7 100%);padding-top:clamp(25px,4.7vw,64px)}
+.catalog-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 clamp(19px,3vw,32px);padding-bottom:clamp(15px,2.5vw,27px);border-bottom:1px solid #cfbeac}
+.catalog .eyebrow{display:flex;align-items:center;gap:7px}
+.catalog .eyebrow::before{content:"";width:10px;height:10px;flex:none;background:#b9542e;clip-path:polygon(0 0,100% 0,100% 100%)}
+.catalog h2{font-size:clamp(2.05rem,5.1vw,4.15rem)}
+.catalog-head p{margin-top:7px}
+.back-room{align-items:center;gap:7px;display:none;flex:none;font-size:.82rem;font-weight:750;color:#63351e;padding:6px 11px;border:1px solid #bca793;border-radius:7px}
+.back-room:hover{background:#fcf6ed}
+.has-scenes .back-room{display:inline-flex}
+.app{box-shadow:0 6px 16px #4a332012}
+[data-scene=transit] .app{transform:translate(var(--deck-x,0px),var(--deck-y,0px)) rotate(var(--deck-angle,0deg));transform-origin:center center}
+@media(max-width:680px){.has-scenes .portal-stage{height:calc(100svh - 62px);min-height:385px}.catalog-head{align-items:start}.catalog h2{font-size:clamp(1.85rem,8vw,3.2rem)}.back-room{padding:4px 7px;font-size:.72rem}.catalog-head p{font-size:.83rem}}
+@media(max-height:485px){.has-scenes .portal-stage{min-height:100svh}.portal-content{top:calc(38% + 74px)}.portal-stage .portal-visual{width:148px;top:38%}}
 </style>
 </head>
 <body id="top">
@@ -46,33 +72,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:cen
 <main>
 <section class="portal-chapter" aria-labelledby="studio-title">
 <div class="portal-stage">
+<svg class="portal-curtain" aria-hidden="true" focusable="false"><defs><radialGradient id="room-shadow" cy="42%" r="62%"><stop stop-color="#302118"/><stop offset=".56" stop-color="#1c1814"/><stop offset="1" stop-color="#151412"/></radialGradient><mask id="room-aperture" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/><rect id="room-opening" width="0" height="0" fill="black"/></mask></defs><rect width="100%" height="100%" fill="url(#room-shadow)" mask="url(#room-aperture)"/></svg>
 <div class="portal-grid" aria-hidden="true"></div>
 <div class="portal-visual" aria-hidden="true">
 <svg viewBox="0 0 144 144" fill="none">
 <defs><linearGradient id="jamb" x1="18" y1="12" x2="128" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#fcf0df"/><stop offset=".57" stop-color="#e3ccaf"/><stop offset="1" stop-color="#c69e79"/></linearGradient><linearGradient id="inner" x1="15" y1="8" x2="121" y2="127" gradientUnits="userSpaceOnUse"><stop stop-color="#966441"/><stop offset="1" stop-color="#38291f"/></linearGradient></defs>
 
 <g transform="translate(15 15) scale(1.2)"><path d="M59 13H28C18 13 13 19 13 29v43c0 10 6 15 16 15h43c10 0 15-5 15-15V43" stroke="url(#inner)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g transform="translate(12 12) scale(1.2)"><path d="M59 13H28C18 13 13 19 13 29v43c0 10 6 15 16 15h43c10 0 15-5 15-15V43" stroke="url(#jamb)" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 8h17c5 0 8 3 8 8v17z" fill="#f47745"/></g></svg>
+<g transform="translate(12 12) scale(1.2)"><path d="M59 13H28C18 13 13 19 13 29v43c0 10 6 15 16 15h43c10 0 15-5 15-15V43" stroke="url(#jamb)" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/><path class="corner" d="M70 8h17c5 0 8 3 8 8v17z" fill="#f47745"/></g></svg>
 </div>
 <div class="portal-content"><span class="eyebrow" data-en="Independent app studio">استوديو مستقل لتطوير التطبيقات</span>
 <h1 id="studio-title" lang="en" dir="ltr">NanoDev</h1>
-<p data-en="Scroll once to enter the app gallery.">سكرول مرة واحدة وادخل معرض تطبيقاتنا.</p>
-<a class="enter" href="#apps"><span data-en="Go to the gallery">ادخل المعرض</span><span aria-hidden="true">↓</span></a>
+<p data-en="Scroll down to step inside.">انزل لتحت وادخل مكتبة التطبيقات.</p>
+<a class="enter" href="#apps"><span data-en="Enter the library">ادخل المكتبة</span><span aria-hidden="true">↓</span></a>
 </div><span class="studio-index" dir="ltr" aria-hidden="true">NANODEV / OPEN CORNER</span>
 </div></section>
 <section class="catalog" id="apps" aria-labelledby="apps-title">
 <div class="wrap">
-<div class="catalog-head"><div><span class="eyebrow" data-en="App collection">معرض التطبيقات</span><h2 id="apps-title" data-en="Our apps">تطبيقاتنا</h2></div><p data-en="Each app has its own page.">كل تطبيق له صفحته.</p></div>
+<div class="catalog-head"><div><span class="eyebrow" data-en="From NanoDev Studio">من استوديو NanoDev</span><h2 id="apps-title" tabindex="-1" data-en="The app library">مكتبة التطبيقات</h2><p data-en="Explore the apps made by our studio.">تصفّح تطبيقاتنا وافتح الصفحة الخاصة بكل تطبيق.</p></div><a href="#top" class="back-room"><span data-en="Back to entrance">العودة للمدخل</span><span aria-hidden="true">↑</span></a></div>
 
 <div class="grid">
 <!-- Add a new app card here. The shortcut navigation follows the cards. -->
-<article class="app" data-app="minhaj"><div class="tile" aria-hidden="true"><div class="phones"><img class="phone" src="./media/minhaj-ar-1.webp" data-ar-image="./media/minhaj-ar-1.webp" data-en-image="./media/minhaj-ar-1.webp" alt="" loading="lazy" decoding="async"><img class="phone" src="./media/minhaj-ar-2.webp" data-ar-image="./media/minhaj-ar-2.webp" data-en-image="./media/minhaj-ar-2.webp" alt="" loading="lazy" decoding="async"></div></div><div class="app-copy">
+<article class="app" data-app="minhaj"><div class="tile" aria-hidden="true"><div class="phones"><img class="phone" src="./media/minhaj-ar-1.webp" data-ar-image="./media/minhaj-ar-1.webp" data-en-image="./media/minhaj-ar-1.webp" alt="" loading="eager" decoding="async"><img class="phone" src="./media/minhaj-ar-2.webp" data-ar-image="./media/minhaj-ar-2.webp" data-en-image="./media/minhaj-ar-2.webp" alt="" loading="eager" decoding="async"></div></div><div class="app-copy">
 <span class="category" data-en="Quran & worship">القرآن والعبادات</span>
 <h3 data-en="Minhaj Al-Quran">منهاج القرآن</h3>
 <p data-en="Read the Quran, listen to recitations and revisit daily remembrance.">اقرأ المصحف، واستمع للتلاوات، وراجع أذكارك.</p>
 </div><a class="open" href="https://nanodevco-art.github.io/Alminhaj-legal/app/" data-ar-url="https://nanodevco-art.github.io/Alminhaj-legal/app/" data-en-url="https://nanodevco-art.github.io/Alminhaj-legal/app/en/" aria-label="صفحة منهاج القرآن" data-en-label="Open Minhaj Al-Quran"><span data-en="Visit app page">افتح صفحة التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
-<article class="app" data-app="salarino"><div class="tile" aria-hidden="true"><div class="phones"><img class="phone" src="./media/salarino-ar-1.webp" data-ar-image="./media/salarino-ar-1.webp" data-en-image="./media/salarino-en-1.webp" alt="" loading="lazy" decoding="async"><img class="phone" src="./media/salarino-ar-2.webp" data-ar-image="./media/salarino-ar-2.webp" data-en-image="./media/salarino-en-2.webp" alt="" loading="lazy" decoding="async"></div></div><div class="app-copy">
+<article class="app" data-app="salarino"><div class="tile" aria-hidden="true"><div class="phones"><img class="phone" src="./media/salarino-ar-1.webp" data-ar-image="./media/salarino-ar-1.webp" data-en-image="./media/salarino-en-1.webp" alt="" loading="eager" decoding="async"><img class="phone" src="./media/salarino-ar-2.webp" data-ar-image="./media/salarino-ar-2.webp" data-en-image="./media/salarino-en-2.webp" alt="" loading="eager" decoding="async"></div></div><div class="app-copy">
 <span class="category" data-en="Personal finance">الميزانية</span>
 <h3 data-en="Salarino">سالارينو</h3>
 <p data-en="Track expenses and organize your monthly budget.">سجّل مصروفاتك ونظّم ميزانيتك الشهرية.</p>
@@ -125,115 +152,149 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:cen
   });
   const chapter = document.querySelector('.portal-chapter');
   const stage = chapter.querySelector('.portal-stage');
-  const visual = stage.querySelector('.portal-visual');
+  const visual = chapter.querySelector('.portal-visual');
+  const opening = document.getElementById('room-opening');
   const apps = document.getElementById('apps');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const footer = document.querySelector('footer');
+  const cards = [...apps.querySelectorAll('.app')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => x * x * (3 - 2 * x);
+  let scene = location.hash === '#apps' ? 'gallery' : 'intro';
+  let target = null;
   let frame = 0;
-  let destination = null;
-  let lastY = window.scrollY;
   let touch = null;
+  let wheelAt = -Infinity;
 
-  function galleryY() {
-    return Math.max(0, Math.min(Math.round(apps.getBoundingClientRect().top + window.scrollY),
-      document.documentElement.scrollHeight - window.innerHeight));
+  function showScene(next) {
+    scene = next;
+    root.dataset.scene = next;
+    chapter.inert = next !== 'intro';
+    apps.inert = footer.inert = next !== 'gallery';
   }
-  function drawPortal(y) {
-    const travel = Math.max(1, chapter.offsetHeight - stage.offsetHeight);
-    const p = clamp((y - chapter.offsetTop) / travel);
-    const full = Math.max(7, stage.clientWidth / Math.max(1, visual.offsetWidth * .56) + 1);
-    stage.style.setProperty('--zoom', (1 + .95 * p + (full - 1.95) * p ** 2.65).toFixed(3));
-    stage.style.setProperty('--copy', (1 - ease(clamp((p - .06) / .35))).toFixed(3));
-    stage.style.setProperty('--door', (1 - ease(clamp((p - .88) / .12))).toFixed(3));
-    stage.style.setProperty('--drift', (-16 * p).toFixed(1) + 'px');
+  function paint(p, geometry) {
+    const { w, h, size, cy } = geometry;
+    const finishScale = Math.max(w, h) / Math.max(1, size * .45) + 1;
+    const scale = 1 + .32 * p + (finishScale - 1.32) * p ** 2.48;
+    const aim = (h / 2 - cy) * ease(p);
+    const ember = ease(clamp((p - .04) / .64));
+    const fadeIn = ease(clamp((p - .12) / .26));
+    const half = size * scale * .283 * fadeIn;
+    stage.style.setProperty('--zoom', scale.toFixed(3));
+    stage.style.setProperty('--aim', aim.toFixed(2) + 'px');
+    stage.style.setProperty('--copy', (1 - ease(clamp(p / .23))).toFixed(3));
+    stage.style.setProperty('--door', (1 - ease(clamp((p - .73) / .27))).toFixed(3));
+    stage.style.setProperty('--ember-x', (21 * ember).toFixed(2) + 'px');
+    stage.style.setProperty('--ember-y', (-18 * ember).toFixed(2) + 'px');
+    stage.style.setProperty('--ember-turn', (13 * ember).toFixed(1) + 'deg');
+    stage.style.setProperty('--ember-alpha', (1 - ease(clamp((p - .42) / .31))).toFixed(3));
+    opening.setAttribute('x', w / 2 - half);
+    opening.setAttribute('y', cy + aim - half);
+    opening.setAttribute('width', half * 2);
+    opening.setAttribute('height', half * 2);
+    opening.setAttribute('rx', size * scale * .066 * fadeIn);
+
+    cards.slice(0, 2).forEach((card, i) => {
+      const remaining = 1 - ease(clamp((p - (.30 + i * .045)) / .49));
+      const sign = (root.dir === 'rtl' ? -1 : 1) * (i ? -1 : 1);
+      card.style.setProperty('--deck-x', (w > 680 ? sign * 48 * remaining : 0) + 'px');
+      card.style.setProperty('--deck-y', (25 * remaining) + 'px');
+      card.style.setProperty('--deck-angle', (w > 680 ? sign * 5 * remaining : 0) + 'deg');
+    });
   }
-  function travelTo(target) {
-    if (reduced.matches || destination !== null) return;
-    const from = window.scrollY;
-    const end = target === 'gallery' ? galleryY() : 0;
-    if (Math.abs(end - from) < 1) return;
-    destination = target;
-    const start = performance.now();
+  function complete(next, focus) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    target = null;
+    showScene(next);
+    stage.removeAttribute('style');
+    if (focus) (next === 'gallery' ? document.getElementById('apps-title') : chapter.querySelector('.enter')).focus({ preventScroll: true });
+  }
+  function change(next, focus = false) {
+    if (target || next === scene) return;
+    if (next === 'intro' && location.hash === '#apps') history.replaceState(null, '', '#top');
+    if (motion.matches) {
+      complete(next, focus);
+      window.scrollTo(0, 0);
+      return;
+    }
+    const entering = next === 'gallery';
+    target = next;
+    showScene('transit');
+    window.scrollTo(0, 0);
+    const geometry = { w: stage.clientWidth, h: stage.clientHeight, size: visual.offsetWidth, cy: parseFloat(getComputedStyle(visual).top) };
+    paint(entering ? 0 : 1, geometry);
+    const started = performance.now();
     function tick(now) {
-      const t = clamp((now - start) / 720);
-      const y = from + ((target === 'gallery' ? galleryY() : 0) - from) * ease(t);
-      window.scrollTo({ top: y, behavior: 'instant' });
-      lastY = window.scrollY;
-      drawPortal(lastY);
+      const t = clamp((now - started) / 820);
+      const progress = ease(t);
+      paint(entering ? progress : 1 - progress, geometry);
       if (t < 1) frame = requestAnimationFrame(tick);
-      else { frame = 0; destination = null; }
+      else complete(next, focus);
     }
     frame = requestAnimationFrame(tick);
   }
-  function targetFor(delta) {
-    if (delta > 0 && window.scrollY < galleryY() - 2) return 'gallery';
-    if (delta < 0 && window.scrollY > 0 && window.scrollY <= galleryY() + 2) return 'home';
+  function directionTarget(delta) {
+    if (delta > 0 && scene === 'intro') return 'gallery';
+    if (delta < 0 && scene === 'gallery' && window.scrollY <= 2) return 'intro';
     return null;
   }
-  function onScroll() {
-    if (reduced.matches || destination !== null) return;
-    const y = window.scrollY;
-    const delta = y - lastY;
-    lastY = y;
-    drawPortal(y);
-    // Native fallback for keyboard, scrollbar and non-cancelable scroll gestures.
-    if (y > 0 && y < galleryY() - 2 && delta) travelTo(delta > 0 ? 'gallery' : 'home');
-  }
-  function handleGesture(event, delta) {
-    if (!delta || reduced.matches || !event.cancelable) return false;
-    const target = destination || targetFor(delta);
-    if (!target) return false;
-    event.preventDefault();
-    travelTo(target);
-    return true;
-  }
-
   window.addEventListener('wheel', event => {
-    if (!event.ctrlKey && !event.shiftKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-      const before = galleryY() - window.scrollY;
-      // Catch the gesture that crosses into the intro without leaving a partially zoomed frame.
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-      if (!handleGesture(event, event.deltaY) && event.deltaY < 0 && before <= 0 &&
-          before >= event.deltaY * unit) {
-        if (!reduced.matches && event.cancelable) { event.preventDefault(); travelTo('home'); }
-      }
+    const now = performance.now();
+    const recent = now - wheelAt < 130;
+    wheelAt = now;
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    const next = directionTarget(event.deltaY);
+    if (target || next || (recent && window.scrollY <= 2 && now < transitionEnd + 170)) {
+      if (event.cancelable) event.preventDefault();
+      if (next) { change(next); transitionEnd = now + (motion.matches ? 0 : 820); }
     }
   }, { passive: false });
+  let transitionEnd = -Infinity;
   window.addEventListener('touchstart', event => {
     const finger = event.touches[0];
-    touch = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY, captured: false } : null;
+    touch = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY, captured: !!target } : null;
   }, { passive: true });
   window.addEventListener('touchmove', event => {
     if (!touch || event.touches.length !== 1) return;
-    if (touch.captured && !reduced.matches) {
-      if (event.cancelable) event.preventDefault();
-      return;
-    }
     const finger = event.touches[0];
     const delta = touch.y - finger.clientY;
-    if (Math.abs(delta) >= 7 && Math.abs(delta) > Math.abs(touch.x - finger.clientX))
-      touch.captured = handleGesture(event, delta);
+    const next = Math.abs(delta) >= 7 && Math.abs(delta) > Math.abs(finger.clientX - touch.x) && directionTarget(delta);
+    if (next || target || touch.captured) {
+      if (event.cancelable) event.preventDefault();
+      touch.captured = true;
+      if (next) change(next);
+    }
   }, { passive: false });
-  function clearTouch() { touch = null; }
+  const clearTouch = () => { touch = null; };
   window.addEventListener('touchend', clearTouch, { passive: true });
   window.addEventListener('touchcancel', clearTouch, { passive: true });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => { if (!reduced.matches) drawPortal(window.scrollY); });
-  function syncMotion() {
-    const target = destination;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    destination = null;
-    root.classList.toggle('has-portal', !reduced.matches);
-    if (reduced.matches) {
-      if (target) window.scrollTo({ top: target === 'gallery' ? galleryY() : 0, behavior: 'instant' });
-      for (const name of ['--zoom','--copy','--door','--drift']) stage.style.removeProperty(name);
-    } else drawPortal(window.scrollY);
-    lastY = window.scrollY;
-  }
-  reduced.addEventListener('change', syncMotion);
-  syncMotion();
+  window.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || (event.code === 'Space' && event.target.closest('button,a'))) return;
+    const down = ['ArrowDown', 'PageDown', 'End'].includes(event.key) || (event.code === 'Space' && !event.shiftKey);
+    const up = ['ArrowUp', 'PageUp', 'Home'].includes(event.key) || (event.code === 'Space' && event.shiftKey);
+    if (!down && !up) return;
+    const next = directionTarget(down ? 1 : -1);
+    if (target || next) { event.preventDefault(); if (next && !event.repeat) change(next, true); }
+  });
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href="#apps"],a[href="#top"]');
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const next = link.hash === '#apps' ? 'gallery' : 'intro';
+    if (link.classList.contains('skip')) { complete('gallery', true); window.scrollTo(0, 0); }
+    else if (next === scene) window.scrollTo(0, 0);
+    else change(next, true);
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#apps' || location.hash === '#top') {
+      complete(location.hash === '#apps' ? 'gallery' : 'intro', false);
+      window.scrollTo(0, 0);
+    }
+  });
+  motion.addEventListener('change', () => { if (target) complete(target, false); });
+  root.classList.add('has-scenes');
+  showScene(scene);
   root.classList.add('js');
 })();
 </script>
