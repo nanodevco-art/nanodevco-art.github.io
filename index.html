@@ -9,18 +9,20 @@
 <link rel="icon" href="./open-corner.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./fonts/fonts.css">
 <style>
-:root{color-scheme:dark;--coal:#191917;--deep:#151513;--paper:#f5f0e8;--muted:#c3b9aa;--ember:#f47745;--hair:#3e3730}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--coal);color:var(--paper);font:400 1rem/1.75 Cairo,Tahoma,Arial,sans-serif}html[lang=en] body,.brand,h1,.stamp,.number,[lang=en]#language{font-family:Montserrat,Cairo,Arial,sans-serif}[lang=ar]#language{font-family:Cairo,Arial,sans-serif}
-a{color:inherit;text-decoration:none}button{color:inherit;font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--ember);outline-offset:4px}.wrap{width:min(1112px,calc(100% - 72px));margin-inline:auto}.skip{position:absolute;inset-inline-start:12px;top:-90px;z-index:5;background:var(--paper);color:var(--coal);padding:8px}.skip:focus{top:8px}
-header{background:var(--deep)}header .wrap{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--hair)}.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.1rem;font-weight:750;letter-spacing:-.05em}.brand img{width:26px;height:26px}.header-nav{display:flex;align-items:center;gap:20px;font-size:.88rem}.header-nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.header-nav button{display:none;background:none;border:1px solid #51483e;border-radius:4px;padding:3px 12px;cursor:pointer}.js .header-nav button{display:block}
-.hero-shell{background:var(--deep)}.hero{position:relative;isolation:isolate;text-align:center;padding:clamp(54px,7vw,92px) 0 52px;min-height:490px;display:grid;justify-items:center;align-content:center}.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,transparent 0 59px,#6d584b22 59px 60px),repeating-linear-gradient(0deg,transparent 0 59px,#6d584b22 59px 60px);mask-image:radial-gradient(ellipse at 50% 37%,#000 5%,transparent 65%);pointer-events:none}.hero:after{content:"";position:absolute;inset:18px 0;z-index:-1;border-inline:1px solid #52483f55;pointer-events:none}
-.open-mark{width:clamp(92px,14vw,144px);height:auto;overflow:visible;margin:0 0 15px}.open-mark .mark-stroke{stroke-dasharray:1;stroke-dashoffset:0}.open-mark .mark-tip{transform-origin:84px 17px}.opening .mark-stroke{animation:trace .85s cubic-bezier(.54,0,.25,1) both}.opening .mark-tip{animation:open-tip .7s .48s cubic-bezier(.2,.7,.3,1) both}.opening .hero-copy{animation:reveal .56s .54s ease-out both}
-@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes open-tip{from{opacity:0;transform:translate(-8px,8px)}65%{opacity:1;transform:translate(6px,-6px)}to{opacity:1;transform:none}}@keyframes reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-.hero-copy{max-width:590px;padding-inline:15px}.eyebrow{display:block;margin:0 0 7px;color:var(--ember);font-weight:650;font-size:.83rem}.hero h1{direction:ltr;font-size:clamp(3.25rem,9vw,7.15rem);line-height:1.02;letter-spacing:-.075em;margin:0;font-weight:800}.hero p{margin:14px auto 22px;color:var(--muted);font-size:1.02rem;max-width:40ch}.cta{display:inline-flex;align-items:center;gap:17px;background:var(--paper);color:var(--coal);padding:8px 16px;border-radius:4px;font-weight:750;font-size:.9rem}.cta:hover{background:var(--ember)}.hero-meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--hair);gap:12px;padding:12px 0 14px;text-align:start;color:#b5a99a;font-size:.75rem}.stamp{letter-spacing:.135em;font-size:.65rem}.replay{display:none;border:0;background:none;cursor:pointer;padding:2px 4px;gap:7px;align-items:center}.replay:hover{color:var(--paper)}.replay svg{width:15px}.js .replay{display:inline-flex}
-.catalog{background:var(--paper);color:#26201c;padding:clamp(34px,6vw,72px) 0;scroll-margin-top:8px}.catalog-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:23px}.catalog h2{font-size:clamp(1.9rem,5vw,3.5rem);line-height:1.24;margin:0;font-weight:800}.catalog-head p{margin:0;color:#645952;font-size:.94rem}.catalog .eyebrow{color:#8e4125;font-size:.77rem}.appnav{display:none;overflow-x:auto;gap:9px;padding:5px 3px 12px;margin-inline:-3px;scrollbar-width:thin}.js .appnav{display:flex}.appnav a{padding:4px 11px;white-space:nowrap;font-size:.82rem;border:1px solid #cec0b2;border-radius:4px}.appnav a:hover{background:#eadbce}.grid{border-top:1px solid #b5a798}.app{display:grid;grid-template-columns:3ch 62px minmax(0,1fr) minmax(115px,28%);gap:clamp(10px,2.8vw,34px);align-items:center;position:relative;border-bottom:1px solid #b5a798;padding:20px 6px;transition:background-color .23s ease}.app:hover,.app:focus-within{background:#eee5d9}.number{font-size:.70rem;color:#625546;direction:ltr}.tile{width:58px;height:58px;display:grid;place-items:center;border-radius:5px;background:var(--tile,#e9e0d5);color:var(--ink,#695646)}.tile svg{width:31px;height:31px}.app[data-app=minhaj]{--tile:#e2e9dd;--ink:#2b6347}.app[data-app=salarino]{--tile:#dfebe6;--ink:#285e55}.app[data-app=classbell]{--tile:#e8e4f0;--ink:#504174}.app[data-app=awjaee]{--tile:#f2e0da;--ink:#934936}.category{display:block;color:#70513f;font-size:.72rem;font-weight:700}.app h3{font-size:clamp(1.1rem,2.5vw,1.66rem);line-height:1.35;margin:2px 0;font-weight:800}.app p{margin:2px 0 0;color:#685a50;font-size:.88rem;line-height:1.55}.open{display:flex;align-items:center;justify-content:end;gap:12px;color:#74391f;font-size:.8rem;font-weight:750}.open::after{content:"";position:absolute;inset:0}.open:focus-visible::after{outline:2px solid #97421f;outline-offset:-2px}.app-arrow{position:relative;display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #b19f8c;border-radius:4px;font-size:0}.app-arrow svg{width:16px;height:16px}.app-arrow:after{content:"";width:6px;height:6px;background:var(--ember);position:absolute;right:-2px;top:-2px;border-radius:1px;transition:transform .25s}.app:hover .app-arrow:after,.app:focus-within .app-arrow:after{transform:translate(4px,-4px)}.app:hover .app-arrow,.app:focus-within .app-arrow{color:#181412;background:#f7c4ab;border-color:#ad5b39}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:24px 0;color:var(--muted);font-size:.87rem}
-@media(max-width:660px){.wrap{width:calc(100% - 36px)}header .wrap{min-height:64px}.header-nav{gap:12px}.hero{min-height:0;padding:49px 0 35px}.hero p{font-size:.91rem}.hero-meta{padding:8px 0}.catalog-head{display:block;margin-bottom:12px}.catalog-head p{margin-top:5px}.app{grid-template-columns:42px minmax(0,1fr) 31px;gap:10px;padding:15px 0}.number{display:none}.tile{width:41px;height:46px}.tile svg{width:25px;height:25px}.open>span:first-child{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.app-arrow{width:29px;height:29px}.app p{font-size:.79rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .replay{display:none}}
+:root{color-scheme:dark;--coal:#171614;--paper:#f6f0e7;--quiet:#c8bcae;--ember:#f47745;--line:#3d3530}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--coal);color:var(--paper);font:400 1rem/1.73 Cairo,Tahoma,Arial,sans-serif}html[lang=en] body,.brand,h1,.studio-index,[lang=en]#language{font-family:Montserrat,Cairo,Arial,sans-serif}[lang=ar]#language{font-family:Cairo,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{color:inherit;font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 72px));margin-inline:auto}.skip{position:absolute;inset-inline-start:14px;top:-80px;z-index:5;background:var(--paper);color:var(--coal);padding:8px}.skip:focus{top:8px}
+header{background:#151412}header .wrap{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.08rem;font-weight:800;letter-spacing:-.05em}.brand img{width:25px;height:25px}.header-nav{display:flex;align-items:center;gap:20px;font-size:.88rem}.header-nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.header-nav button{display:none;background:none;border:1px solid #584a40;border-radius:5px;padding:3px 12px;cursor:pointer}.js .header-nav button{display:block}
+.portal-chapter{background:#151412}.portal-stage{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;min-height:530px;height:min(77vh,690px);height:min(77svh,690px);background:radial-gradient(ellipse at 50% 42%,#302118 0%,#1d1915 36%,#151412 71%)}.has-portal .portal-chapter{height:calc(min(77svh,690px) + clamp(290px,55svh,520px));min-height:calc(530px + clamp(290px,55svh,520px))}.has-portal .portal-stage{position:sticky;top:0}
+.portal-grid{position:absolute;inset:1px 0 0;pointer-events:none;background:linear-gradient(90deg,#a1765629 1px,transparent 1px) center/54px 54px,linear-gradient(#a1765629 1px,transparent 1px) center/54px 54px;mask-image:radial-gradient(ellipse at 50% 41%,#000 0%,transparent 66%);opacity:var(--copy,1)}
+.portal-grid::after{content:"";position:absolute;width:min(74vw,760px);height:1px;inset-inline-start:50%;top:42%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#bd947248,transparent)}
+.portal-visual{width:clamp(156px,21vw,236px);height:auto;aspect-ratio:1;position:absolute;inset:42% auto auto 50%;transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:center;opacity:var(--door,1);pointer-events:none;z-index:-1}.portal-visual svg{width:100%;height:100%;overflow:visible}.portal-visual .rib{transform:scale(var(--depth,1));transform-origin:center}.portal-content{position:absolute;inset-inline:12px;top:calc(42% + clamp(78px,10.5vw,118px));text-align:center;opacity:var(--copy,1);transform:translateY(var(--drift,0px));z-index:1}.portal-content:focus-within{opacity:1;transform:none}.eyebrow{display:block;margin:0 0 6px;color:var(--ember);font-weight:650;font-size:.82rem}.portal-content h1{font-size:clamp(3rem,7vw,5.65rem);line-height:.99;letter-spacing:-.067em;margin:0;font-weight:800}.portal-content p{max-width:39ch;margin:12px auto 13px;color:var(--quiet);font-size:.91rem}.enter{display:inline-flex;gap:9px;align-items:center;padding:7px 13px;border:1px solid #775841;border-radius:5px;font-weight:700;font-size:.82rem;background:#211a15}.enter:hover{background:#37271c}.enter span:last-child{color:#ff9263}.studio-index{position:absolute;inset-inline-start:max(18px,calc((100vw - 1120px)/2));bottom:20px;color:#b3a18f;font-size:.64rem;letter-spacing:.13em;opacity:var(--copy,1)}
+.catalog{color:#241e19;background:var(--paper);padding:clamp(42px,7vw,100px) 0 70px}.catalog-head{margin-bottom:25px}.catalog h2{font-size:clamp(2.25rem,6vw,4.5rem);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.029em}.catalog-head p{color:#655950;margin:10px 0 0}.catalog .eyebrow{color:#8b3c22}.appnav{display:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,5vw,72px);row-gap:42px;align-items:start}.app{position:relative;min-width:0}.app:nth-child(even){margin-top:46px}.app[data-app=minhaj]{--mat:#1d483a;--art:#b7c8a5;--art2:#70957b;--tint:#32624b}.app[data-app=salarino]{--mat:#233b53;--art:#b4d6dc;--art2:#6c9ea9;--tint:#325875}.app[data-app=classbell]{--mat:#503c67;--art:#e0c5ea;--art2:#aa82bc;--tint:#735684}.app[data-app=awjaee]{--mat:#673a38;--art:#f6cbb7;--art2:#d28f80;--tint:#935853}
+.tile{display:grid;overflow:hidden;border-radius:13px;aspect-ratio:1.63;background:var(--mat);color:var(--art);position:relative;isolation:isolate;place-items:center}.tile svg{display:block;width:100%;height:100%;transition:transform .42s cubic-bezier(.2,.7,.3,1)}.app:hover .tile svg,.app:focus-within .tile svg{transform:scale(1.045)}.art-outline{fill:none;stroke:var(--art);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.art-muted{fill:none;stroke:var(--art2);stroke-width:1;opacity:.8}.art-fill{fill:var(--tint);stroke:var(--art2);stroke-width:1.4}.art-dot{fill:var(--art)}
+.app-copy{margin:13px 0 0;padding-inline-end:54px}.category{font-size:.73rem;font-weight:750;color:#77462e}.app h3{font-size:clamp(1.45rem,3.5vw,2.25rem);line-height:1.32;margin:2px 0 4px;font-weight:800}.app p{margin:0;color:#5d5147;font-size:.91rem;line-height:1.6}.open{position:static}.open::after{content:"";position:absolute;inset:0;border-radius:13px}.open:focus-visible::after{outline:2px solid #9c4522;outline-offset:6px}.open>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.app-arrow{position:absolute;inset-inline-end:0;bottom:10px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #c6b8a9;color:#773a20;border-radius:50%;transition:background-color .23s,color .23s}.app-arrow svg{width:19px;height:19px}.app:hover .app-arrow,.app:focus-within .app-arrow{background:#572f20;color:#fff6eb;border-color:#572f20}
+footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:23px 0;color:var(--quiet);font-size:.86rem}
+@media(max-width:680px){.wrap{width:calc(100% - 36px)}header .wrap{min-height:62px}.header-nav{gap:12px}.portal-stage{min-height:465px;height:75svh}.has-portal .portal-chapter{height:calc(75svh + 320px);min-height:785px}.portal-content{top:calc(42% + 76px)}.portal-content p{max-width:34ch;font-size:.85rem;margin:9px auto 12px}.studio-index{font-size:.57rem;bottom:12px}.grid{grid-template-columns:1fr;row-gap:30px}.app:nth-child(even){margin-top:0}.tile{aspect-ratio:1.7}.app-arrow{bottom:6px;width:34px;height:34px}.catalog{padding:42px 0 48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.has-portal .portal-chapter{height:auto;min-height:0}.has-portal .portal-stage{position:relative}.portal-visual{transform:translate(-50%,-50%);opacity:1}.portal-content,.studio-index,.portal-grid{opacity:1;transform:none}}
 </style>
 </head>
 <body id="top">
@@ -30,45 +32,47 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <nav class="header-nav" aria-label="التنقل" data-en-label="Navigation"><a href="#apps" data-en="Apps">التطبيقات</a><button id="language" type="button" lang="en">English</button></nav>
 </div></header>
 <main>
-<section class="hero-shell" aria-labelledby="studio-title">
-<div class="wrap hero opening" id="studio-intro">
-<svg class="open-mark" aria-hidden="true" viewBox="0 0 100 100">
-<path class="mark-stroke" pathLength="1" d="M59 13H28C18 13 13 19 13 29v43c0 10 6 15 16 15h43c10 0 15-5 15-15V43" fill="none" stroke="#F5F0E8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="mark-tip" d="M70 8h17c5 0 8 3 8 8v17z" fill="#F47745"/>
-</svg>
-<div class="hero-copy"><span class="eyebrow" data-en="Independent app studio">استوديو مستقل لتطوير التطبيقات</span>
+<section class="portal-chapter" aria-labelledby="studio-title">
+<div class="portal-stage">
+<div class="portal-grid" aria-hidden="true"></div>
+<div class="portal-visual" aria-hidden="true">
+<svg viewBox="0 0 144 144" fill="none">
+<defs><linearGradient id="jamb" x1="18" y1="12" x2="128" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#fff4e5"/><stop offset=".57" stop-color="#e3ccaf"/><stop offset="1" stop-color="#aa8062"/></linearGradient><linearGradient id="inner" x1="15" y1="8" x2="121" y2="127" gradientUnits="userSpaceOnUse"><stop stop-color="#966441"/><stop offset="1" stop-color="#38291f"/></linearGradient></defs>
+<g class="rib"><rect x="40" y="40" width="64" height="64" rx="4" stroke="#ae7650" stroke-opacity=".26"/><rect x="48" y="48" width="48" height="48" rx="4" stroke="#ac7352" stroke-opacity=".17"/><rect x="54" y="54" width="36" height="36" rx="4" stroke="#bf7b58" stroke-opacity=".11"/></g>
+<g transform="translate(18 15) scale(1.08)"><path d="M59 13H28C18 13 13 19 13 29v43c0 10 6 15 16 15h43c10 0 15-5 15-15V43" stroke="url(#inner)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(12 12) scale(1.2)"><path d="M59 13H28C18 13 13 19 13 29v43c0 10 6 15 16 15h43c10 0 15-5 15-15V43" stroke="url(#jamb)" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 8h17c5 0 8 3 8 8v17z" fill="#f47745"/></g></svg>
+</div>
+<div class="portal-content"><span class="eyebrow" data-en="Independent app studio">استوديو مستقل لتطوير التطبيقات</span>
 <h1 id="studio-title" lang="en" dir="ltr">NanoDev</h1>
-<p data-en="Apps for the things you do every day. Explore the collection and go straight to each app’s official page.">من قراءة القرآن لتنظيم مصروفاتك، اتعرّف على تطبيقاتنا وافتح صفحة كل تطبيق مباشرةً.</p>
-<a class="cta" href="#apps"><span data-en="Explore the apps">استكشف التطبيقات</span><span aria-hidden="true">↓</span></a>
-</div></div>
-<div class="wrap hero-meta"><span class="stamp" dir="ltr">NANODEV / OPEN CORNER</span>
-<button class="replay" type="button" id="replay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg><span data-en="Replay intro">إعادة الحركة</span></button></div>
-</section>
+<p data-en="Scroll through the open corner to explore our apps.">انزل بالصفحة وادخل من الركن المفتوح لمعرض تطبيقاتنا.</p>
+<a class="enter" href="#apps"><span data-en="Go to the gallery">ادخل المعرض</span><span aria-hidden="true">↓</span></a>
+</div><span class="studio-index" dir="ltr" aria-hidden="true">NANODEV / OPEN CORNER</span>
+</div></section>
 <section class="catalog" id="apps" aria-labelledby="apps-title">
 <div class="wrap">
 <div class="catalog-head"><div><span class="eyebrow" data-en="App collection">معرض التطبيقات</span><h2 id="apps-title" data-en="Our apps">تطبيقاتنا</h2></div><p data-en="Each app has its own page.">كل تطبيق له صفحته.</p></div>
-<nav class="appnav" aria-label="روابط التطبيقات" data-en-label="App shortcuts"></nav>
+
 <div class="grid">
 <!-- Add a new app card here. The shortcut navigation follows the cards. -->
-<article class="app" data-app="minhaj"><span class="number" aria-hidden="true">01</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.3-1.7-5.1-2-9-1v13c3.8-1 6.7-.6 9 1.2 2.2-1.8 5.2-2.2 9-1.2V5c-3.9-1-6.7-.7-9 1Z"/><path d="M12 6v13M6 9l3 .3M6 13l3 .3m6 0 3-.3"/></svg></span><div class="app-copy">
+<article class="app" data-app="minhaj"><span class="tile" aria-hidden="true"><svg viewBox="0 0 500 320" focusable="false"><circle class="art-muted" cx="250" cy="168" r="122"/><circle class="art-muted" cx="250" cy="168" r="106" stroke-dasharray="3 7"/><path class="art-muted" d="M67 168h366M250 27v282"/><path class="art-fill" d="M249 119c-29-25-69-30-126-18v117c54-10 94-5 126 23 32-28 72-33 126-23V101c-57-12-97-7-126 18Z"/><path class="art-outline" d="M249 119V241m-103-105c37-3 61 0 83 13m-83 14c37-3 61 0 83 13m-83 14c37-3 61 0 83 13m39-54c22-13 46-16 83-13m-83 40c22-13 46-16 83-13m-83 40c22-13 46-16 83-13"/><circle class="art-dot" cx="250" cy="56" r="3"/></svg></span><div class="app-copy">
 <span class="category" data-en="Quran & worship">القرآن والعبادات</span>
 <h3 data-en="Minhaj Al-Quran">منهاج القرآن</h3>
 <p data-en="Read the Quran, listen to recitations and revisit daily remembrance.">اقرأ المصحف، واستمع للتلاوات، وراجع أذكارك.</p>
 </div><a class="open" href="https://nanodevco-art.github.io/Alminhaj-legal/app/" data-ar-url="https://nanodevco-art.github.io/Alminhaj-legal/app/" data-en-url="https://nanodevco-art.github.io/Alminhaj-legal/app/en/" aria-label="صفحة منهاج القرآن" data-en-label="Open Minhaj Al-Quran"><span data-en="Visit app page">افتح صفحة التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
-<article class="app" data-app="salarino"><span class="number" aria-hidden="true">02</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-14 6h2m3 0h5"/></svg></span><div class="app-copy">
+<article class="app" data-app="salarino"><span class="tile" aria-hidden="true"><svg viewBox="0 0 500 320" focusable="false"><circle class="art-muted" cx="250" cy="160" r="122"/><circle class="art-muted" cx="250" cy="160" r="105" stroke-dasharray="2 8"/><path class="art-muted" d="M91 60l320 208M99 270 405 55"/><rect class="art-fill" x="124" y="82" width="250" height="150" rx="19"/><path class="art-outline" d="M124 115h250M149 103h4m10 0h4m10 0h4m-14 96v-22m27 22v-38m27 38v-51m27 51v-66m27 66v-44m27 44v-58m27 58v-72"/><circle class="art-dot" cx="330" cy="126" r="4"/><path class="art-muted" d="M147 211h204"/></svg></span><div class="app-copy">
 <span class="category" data-en="Personal finance">الميزانية</span>
 <h3 data-en="Salarino">سالارينو</h3>
 <p data-en="Track expenses and organize your monthly budget.">سجّل مصروفاتك ونظّم ميزانيتك الشهرية.</p>
 </div><a class="open" href="https://nanodevco-art.github.io/salarino-legal/app/" data-ar-url="https://nanodevco-art.github.io/salarino-legal/app/" data-en-url="https://nanodevco-art.github.io/salarino-legal/app/en.html" aria-label="صفحة سالارينو" data-en-label="Open Salarino"><span data-en="Visit app page">افتح صفحة التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
-<article class="app" data-app="classbell"><span class="number" aria-hidden="true">03</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4m8-4v4m-8 8h2m3 0h2m-7 3h2"/></svg></span><div class="app-copy">
+<article class="app" data-app="classbell"><span class="tile" aria-hidden="true"><svg viewBox="0 0 500 320" focusable="false"><circle class="art-muted" cx="250" cy="160" r="122"/><circle class="art-muted" cx="250" cy="160" r="105" stroke-dasharray="2 8"/><path class="art-muted" d="M87 155h326M250 29v266"/><rect class="art-fill" x="148" y="87" width="204" height="150" rx="16"/><path class="art-outline" d="M148 122h204M200 73v30m100-30v30m-111 55h16m37 0h16m37 0h16m-122 22h16m37 0h16m37 0h16m-122 22h16m37 0h16"/><circle class="art-dot" cx="305" cy="203" r="6"/></svg></span><div class="app-copy">
 <span class="category" data-en="Education">تنظيم الحصص</span>
 <h3 data-en="Class Bell">جرس الحصة</h3>
 <p data-en="Organize recurring classes and track payments.">نظّم مواعيد الحصص المتكررة وتابع الدفعات.</p>
 </div><a class="open" href="https://nanodevco-art.github.io/classbell-legal/app/" data-ar-url="https://nanodevco-art.github.io/classbell-legal/app/" data-en-url="https://nanodevco-art.github.io/classbell-legal/app/en/" aria-label="صفحة جرس الحصة" data-en-label="Open Class Bell"><span data-en="Visit app page">افتح صفحة التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
-<article class="app" data-app="awjaee"><span class="number" aria-hidden="true">04</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17c1-1.4 2-2.5 2-5v-1a5 5 0 1 1 10 0v1c0 2.5 1 3.6 2 5H5Zm5 3h4m-3-9 1 2 2-4"/></svg></span><div class="app-copy">
+<article class="app" data-app="awjaee"><span class="tile" aria-hidden="true"><svg viewBox="0 0 500 320" focusable="false"><circle class="art-muted" cx="250" cy="160" r="122"/><circle class="art-muted" cx="250" cy="160" r="104" stroke-dasharray="2 7"/><path class="art-muted" d="M78 160h344M250 28v264"/><rect class="art-fill" x="158" y="107" width="184" height="106" rx="53" transform="rotate(-28 250 160)"/><g transform="rotate(-28 250 160)"><path class="art-outline" d="M250 107v106m-59-63c6-14 17-22 30-23"/><path class="art-muted" d="M270 177h48m-48 12h35"/></g><circle class="art-dot" cx="250" cy="45" r="3"/></svg></span><div class="app-copy">
 <span class="category" data-en="Daily tracking">المتابعة اليومية</span>
 <h3 data-en="Awjaee">أوجاعي</h3>
 <p data-en="Set medication reminders and log your doses.">اضبط تذكيرات الأدوية وسجّل جرعاتك.</p>
@@ -83,17 +87,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 (() => {
   const root = document.documentElement;
   const toggle = document.getElementById('language');
-  const shortcutNav = document.querySelector('.appnav');
-  for (const card of document.querySelectorAll('.app')) {
-    const source = card.querySelector('.open'), title = card.querySelector('h3');
-    const shortcut = document.createElement('a');
-    shortcut.href = source.href;
-    shortcut.dataset.arUrl = source.dataset.arUrl;
-    shortcut.dataset.enUrl = source.dataset.enUrl;
-    shortcut.textContent = title.textContent;
-    if (title.dataset.en) shortcut.dataset.en = title.dataset.en;
-    shortcutNav.append(shortcut);
-  }
+
   const text = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
   const labels = [...document.querySelectorAll('[data-en-label]')].map(el => [el, el.getAttribute('aria-label')]);
   let english = false;
@@ -113,12 +107,29 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     setLanguage(!english);
     try { localStorage.setItem('nanodev-language', root.lang); } catch {}
   });
-  const intro = document.getElementById('studio-intro');
-  document.getElementById('replay').addEventListener('click', () => {
-    intro.classList.remove('opening');
-    void intro.offsetWidth;
-    intro.classList.add('opening');
-  });
+  const chapter = document.querySelector('.portal-chapter');
+  const stage = chapter.querySelector('.portal-stage');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const ease = x => x * x * (3 - 2 * x);
+  function drawPortal() {
+    frame = 0;
+    if (reduced.matches) return;
+    const travel = Math.max(1, chapter.offsetHeight - stage.offsetHeight);
+    const p = clamp(-chapter.getBoundingClientRect().top / travel);
+    stage.style.setProperty('--zoom', Math.exp(Math.log(22) * ease(p)).toFixed(3));
+    stage.style.setProperty('--depth', (1 + .22 * p).toFixed(3));
+    stage.style.setProperty('--copy', (1 - ease(clamp((p - .05) / .35))).toFixed(3));
+    stage.style.setProperty('--door', (1 - ease(clamp((p - .74) / .26))).toFixed(3));
+    stage.style.setProperty('--drift', (-18 * p).toFixed(1) + 'px');
+  }
+  function scheduleDraw() { if (!frame) frame = requestAnimationFrame(drawPortal); }
+  function syncMotion() { root.classList.toggle('has-portal', !reduced.matches); if (reduced.matches) for (const name of ['--zoom','--depth','--copy','--door','--drift']) stage.style.removeProperty(name); scheduleDraw(); }
+  window.addEventListener('scroll', scheduleDraw, { passive: true });
+  window.addEventListener('resize', scheduleDraw);
+  reduced.addEventListener('change', syncMotion);
+  syncMotion();
   root.classList.add('js');
 })();
 </script>
