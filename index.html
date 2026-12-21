@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="./fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--coal:#171614;--paper:#f6f0e7;--quiet:#c8bcae;--ember:#f47745;--line:#3d3530}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--coal);color:var(--paper);font:400 1rem/1.73 Cairo,Tahoma,Arial,sans-serif}html[lang=en] body,.brand,h1,.studio-index,[lang=en]#language{font-family:Montserrat,Cairo,Arial,sans-serif}[lang=ar]#language{font-family:Cairo,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--coal);color:var(--paper);font:400 1rem/1.73 Cairo,Tahoma,Arial,sans-serif}html[lang=en] body,.brand,h1,.studio-index,[lang=en]#language{font-family:Montserrat,Cairo,Arial,sans-serif}[lang=ar]#language{font-family:Cairo,Arial,sans-serif}
 a{color:inherit;text-decoration:none}button{color:inherit;font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 72px));margin-inline:auto}.skip{position:absolute;inset-inline-start:14px;top:-80px;z-index:5;background:var(--paper);color:var(--coal);padding:8px}.skip:focus{top:8px}
 header{background:#151412}header .wrap{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.08rem;font-weight:800;letter-spacing:-.05em}.brand img{width:25px;height:25px}.header-nav{display:flex;align-items:center;gap:20px;font-size:.88rem}.header-nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.header-nav button{display:none;background:none;border:1px solid #584a40;border-radius:5px;padding:3px 12px;cursor:pointer}.js .header-nav button{display:block}
 .portal-chapter{background:#151412}.portal-stage{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;min-height:530px;height:min(77vh,690px);height:min(77svh,690px);background:radial-gradient(ellipse at 50% 42%,#302118 0%,#1d1915 36%,#151412 71%)}.has-portal .portal-chapter{height:calc(min(77svh,690px) + clamp(700px,105svh,1050px));min-height:calc(530px + clamp(700px,105svh,1050px))}.has-portal .portal-stage{position:sticky;top:0}
@@ -56,7 +56,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:cen
 </div>
 <div class="portal-content"><span class="eyebrow" data-en="Independent app studio">استوديو مستقل لتطوير التطبيقات</span>
 <h1 id="studio-title" lang="en" dir="ltr">NanoDev</h1>
-<p data-en="Scroll through the open corner to explore our apps.">انزل بالصفحة وادخل من الركن المفتوح لمعرض تطبيقاتنا.</p>
+<p data-en="Scroll once to enter the app gallery.">سكرول مرة واحدة وادخل معرض تطبيقاتنا.</p>
 <a class="enter" href="#apps"><span data-en="Go to the gallery">ادخل المعرض</span><span aria-hidden="true">↓</span></a>
 </div><span class="studio-index" dir="ltr" aria-hidden="true">NANODEV / OPEN CORNER</span>
 </div></section>
@@ -125,34 +125,113 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:cen
   });
   const chapter = document.querySelector('.portal-chapter');
   const stage = chapter.querySelector('.portal-stage');
+  const visual = stage.querySelector('.portal-visual');
+  const apps = document.getElementById('apps');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0;
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => x * x * (3 - 2 * x);
-  let progress = 0;
-  let last = 0;
-  function drawPortal(now) {
-    frame = 0;
-    if (reduced.matches) { progress = 0; last = 0; return; }
+  let frame = 0;
+  let destination = null;
+  let lastY = window.scrollY;
+  let touch = null;
+
+  function galleryY() {
+    return Math.max(0, Math.min(Math.round(apps.getBoundingClientRect().top + window.scrollY),
+      document.documentElement.scrollHeight - window.innerHeight));
+  }
+  function drawPortal(y) {
     const travel = Math.max(1, chapter.offsetHeight - stage.offsetHeight);
-    const target = clamp(-chapter.getBoundingClientRect().top / travel);
-    const dt = last ? Math.min(34, now - last) : 16;
-    last = now;
-    progress += (target - progress) * (1 - Math.exp(-dt / 54));
-    if (Math.abs(target - progress) < .001) progress = target;
-    const p = progress;
-    const opening = stage.querySelector('.portal-visual').offsetWidth;
-    const full = Math.max(7, stage.clientWidth / Math.max(1, opening * .56) + 1);
+    const p = clamp((y - chapter.offsetTop) / travel);
+    const full = Math.max(7, stage.clientWidth / Math.max(1, visual.offsetWidth * .56) + 1);
     stage.style.setProperty('--zoom', (1 + .95 * p + (full - 1.95) * p ** 2.65).toFixed(3));
     stage.style.setProperty('--copy', (1 - ease(clamp((p - .06) / .35))).toFixed(3));
     stage.style.setProperty('--door', (1 - ease(clamp((p - .88) / .12))).toFixed(3));
     stage.style.setProperty('--drift', (-16 * p).toFixed(1) + 'px');
-    if (p !== target) scheduleDraw(); else last = 0;
   }
-  function scheduleDraw() { if (!frame) frame = requestAnimationFrame(drawPortal); }
-  function syncMotion() { root.classList.toggle('has-portal', !reduced.matches); if (reduced.matches) for (const name of ['--zoom','--depth','--copy','--door','--drift']) stage.style.removeProperty(name); scheduleDraw(); }
-  window.addEventListener('scroll', scheduleDraw, { passive: true });
-  window.addEventListener('resize', scheduleDraw);
+  function travelTo(target) {
+    if (reduced.matches || destination !== null) return;
+    const from = window.scrollY;
+    const end = target === 'gallery' ? galleryY() : 0;
+    if (Math.abs(end - from) < 1) return;
+    destination = target;
+    const start = performance.now();
+    function tick(now) {
+      const t = clamp((now - start) / 720);
+      const y = from + ((target === 'gallery' ? galleryY() : 0) - from) * ease(t);
+      window.scrollTo({ top: y, behavior: 'instant' });
+      lastY = window.scrollY;
+      drawPortal(lastY);
+      if (t < 1) frame = requestAnimationFrame(tick);
+      else { frame = 0; destination = null; }
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function targetFor(delta) {
+    if (delta > 0 && window.scrollY < galleryY() - 2) return 'gallery';
+    if (delta < 0 && window.scrollY > 0 && window.scrollY <= galleryY() + 2) return 'home';
+    return null;
+  }
+  function onScroll() {
+    if (reduced.matches || destination !== null) return;
+    const y = window.scrollY;
+    const delta = y - lastY;
+    lastY = y;
+    drawPortal(y);
+    // Native fallback for keyboard, scrollbar and non-cancelable scroll gestures.
+    if (y > 0 && y < galleryY() - 2 && delta) travelTo(delta > 0 ? 'gallery' : 'home');
+  }
+  function handleGesture(event, delta) {
+    if (!delta || reduced.matches || !event.cancelable) return false;
+    const target = destination || targetFor(delta);
+    if (!target) return false;
+    event.preventDefault();
+    travelTo(target);
+    return true;
+  }
+
+  window.addEventListener('wheel', event => {
+    if (!event.ctrlKey && !event.shiftKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      const before = galleryY() - window.scrollY;
+      // Catch the gesture that crosses into the intro without leaving a partially zoomed frame.
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      if (!handleGesture(event, event.deltaY) && event.deltaY < 0 && before <= 0 &&
+          before >= event.deltaY * unit) {
+        if (!reduced.matches && event.cancelable) { event.preventDefault(); travelTo('home'); }
+      }
+    }
+  }, { passive: false });
+  window.addEventListener('touchstart', event => {
+    const finger = event.touches[0];
+    touch = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY, captured: false } : null;
+  }, { passive: true });
+  window.addEventListener('touchmove', event => {
+    if (!touch || event.touches.length !== 1) return;
+    if (touch.captured && !reduced.matches) {
+      if (event.cancelable) event.preventDefault();
+      return;
+    }
+    const finger = event.touches[0];
+    const delta = touch.y - finger.clientY;
+    if (Math.abs(delta) >= 7 && Math.abs(delta) > Math.abs(touch.x - finger.clientX))
+      touch.captured = handleGesture(event, delta);
+  }, { passive: false });
+  function clearTouch() { touch = null; }
+  window.addEventListener('touchend', clearTouch, { passive: true });
+  window.addEventListener('touchcancel', clearTouch, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { if (!reduced.matches) drawPortal(window.scrollY); });
+  function syncMotion() {
+    const target = destination;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    destination = null;
+    root.classList.toggle('has-portal', !reduced.matches);
+    if (reduced.matches) {
+      if (target) window.scrollTo({ top: target === 'gallery' ? galleryY() : 0, behavior: 'instant' });
+      for (const name of ['--zoom','--copy','--door','--drift']) stage.style.removeProperty(name);
+    } else drawPortal(window.scrollY);
+    lastY = window.scrollY;
+  }
   reduced.addEventListener('change', syncMotion);
   syncMotion();
   root.classList.add('js');
