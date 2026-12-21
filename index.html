@@ -39,7 +39,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:cen
 .app .open>span:first-child{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 .app .app-arrow{position:static;flex:none;width:29px;height:29px}
 .app .app-arrow svg{width:15px;height:15px}
-.app:hover .open>span:first-child,.app:focus-within .open>span:first-child{text-decoration:underline;text-underline-offset:3px}
+
 .open:focus-visible::after{outline-offset:3px}
 @media(max-width:680px){.grid{gap:22px}.app{padding:7px}.tile{aspect-ratio:1.32}.app h3{font-size:clamp(1.45rem,6.1cqw,1.9rem)}}
 /* The entrance overlays the real gallery, not a second, mock gallery. */
@@ -67,6 +67,26 @@ main{position:relative}
 [data-scene=transit] .app{transform:translate(var(--deck-x,0px),var(--deck-y,0px)) rotate(var(--deck-angle,0deg));transform-origin:center center}
 @media(max-width:680px){.has-scenes .portal-stage{min-height:385px}.catalog-head{align-items:start}.catalog h2{font-size:clamp(1.85rem,8vw,3.2rem)}.back-room{padding:4px 7px;font-size:.72rem}.catalog-head p{font-size:.83rem}}
 @media(max-height:485px){.has-scenes .portal-stage{min-height:100svh}.portal-content{top:calc(38% + 74px)}.portal-stage .portal-visual{width:148px;top:38%}}
+/* Motion cues after the portfolio settles, independent of the zoom. */
+[data-scene=intro] .corner{animation:corner-beckon 2.1s .38s cubic-bezier(.38,0,.26,1) 2}
+@keyframes corner-beckon{
+  0%,82%,100%{translate:0 0;rotate:0deg}
+  37%{translate:5px -4px;rotate:6deg}
+}
+[data-scene=gallery] .app{transition:transform .24s cubic-bezier(.2,.7,.3,1),border-color .2s,box-shadow .24s}
+[data-scene=gallery] .app .phone{transition:transform .26s cubic-bezier(.2,.7,.3,1)}
+[data-scene=gallery] .app .open>span:first-child{transition:color .2s;text-decoration:none}
+[data-scene=gallery] .app:focus-within{border-color:#bf775a}
+[data-scene=gallery] .app:focus-within .open>span:first-child{color:#ffae8b}
+@media(hover:hover) and (pointer:fine){
+  [data-scene=gallery] .app:hover{transform:translateY(-5px);border-color:#bf775a;box-shadow:0 12px 28px #080c1680}
+  [data-scene=gallery] .app:hover .phone:first-child{transform:translateY(-3px) scale(1.015)}
+  [data-scene=gallery] .app:hover .phone:last-child{transform:translateY(2px)}
+  [data-scene=gallery] .app:hover .open>span:first-child{color:#ffae8b}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-scene=gallery] .app:hover,[data-scene=gallery] .app:hover .phone{transform:none!important}
+}
 </style>
 </head>
 <body id="top">
