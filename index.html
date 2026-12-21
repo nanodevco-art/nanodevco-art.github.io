@@ -25,17 +25,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;align-items:cen
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.portal-visual{transform:translate(-50%,-50%);opacity:1}.portal-content,.studio-index,.portal-grid{opacity:1;transform:none}}
 /* Product gallery */
 .grid{column-gap:clamp(18px,3.2vw,48px);row-gap:clamp(21px,4vw,46px);align-items:stretch}
-.app{container-type:inline-size;display:flex;flex-direction:column;background:#fcf8f1;border:1px solid #ded3c6;border-radius:17px;padding:9px;box-shadow:0 5px 20px #4a33200a}
-.tile{isolation:isolate;display:grid;place-items:end center;aspect-ratio:1.46;background:radial-gradient(ellipse at 50% 81%,var(--tint),var(--mat) 79%);border-radius:11px}
-.tile::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.42;background:repeating-linear-gradient(90deg,transparent 0 47px,#fff1 48px),repeating-linear-gradient(0deg,transparent 0 47px,#fff1 48px);mask-image:radial-gradient(ellipse at 50% 80%,#000,transparent 74%)}
-.phones{direction:ltr;display:flex;height:83%;align-items:start;justify-content:center;gap:clamp(9px,5cqw,30px);align-self:center;width:100%;position:relative}
-.phone{display:block;height:96%;width:auto;max-width:35%;aspect-ratio:1/2;object-fit:contain;background:#141412;border:clamp(2px,.85cqw,5px) solid #191816;border-radius:clamp(7px,2.25cqw,15px);box-shadow:0 12px 27px #06060362}
-.phone:last-child{margin-top:0}
-.app-copy{margin:13px 0 0;padding:0 59px 13px 10px;padding-inline-start:10px;padding-inline-end:59px}
-.app-arrow{inset-inline-end:19px;bottom:20px}
+.app{container-type:inline-size;display:flex;flex-direction:column;background:#fcf8f1;border:1px solid #ded3c6;border-radius:17px;padding:8px;box-shadow:0 5px 20px #4a33200a}
+.tile{isolation:isolate;display:grid;place-items:center;aspect-ratio:1.44;background:radial-gradient(ellipse at 50% 88%,var(--tint),var(--mat) 82%);border-radius:11px}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0003,transparent 38%),radial-gradient(ellipse at 40% 70%,#fff2,transparent 56%);pointer-events:none}
+.phones{direction:ltr;display:flex;position:absolute;inset:5.5% 0;align-items:center;justify-content:center;gap:clamp(9px,3.6cqw,19px)}
+.phone{display:block;height:100%;width:auto;max-width:44%;aspect-ratio:1/2;object-fit:contain;background:#141412;border:clamp(2px,.7cqw,4px) solid #191816;border-radius:clamp(7px,2.3cqw,15px);box-shadow:0 13px 24px #06060364}
+.phone:last-child{height:77%;margin:0;box-shadow:0 10px 20px #0606034d}
+.app-copy{margin:0;padding:clamp(13px,4cqw,22px) clamp(10px,3.5cqw,19px) 13px;flex:1}
+.category{display:inline-block;font-size:.72rem;line-height:1.5;color:#653c27;background:#f0e6d8;border-radius:4px;padding:3px 7px}
+.app h3{margin:5px 0 3px;font-size:clamp(1.45rem,5.8cqw,2.03rem)}
+.app p{font-size:.88rem}
+.app .open{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 clamp(10px,3.5cqw,19px);border-top:1px solid #e4d9cc;color:#71391f;padding:9px 0 10px;font-size:.82rem;font-weight:750;min-height:44px}
+.app .open>span:first-child{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.app .app-arrow{position:static;flex:none;width:29px;height:29px}
+.app .app-arrow svg{width:15px;height:15px}
+.app:hover .open>span:first-child,.app:focus-within .open>span:first-child{text-decoration:underline;text-underline-offset:3px}
 .open:focus-visible::after{outline-offset:3px}
-@media(max-width:680px){.grid{gap:22px}.app{padding:7px}.tile{aspect-ratio:1.42}.app-copy{padding-inline-end:53px}.app-arrow{inset-inline-end:14px;bottom:15px}}
-
+@media(max-width:680px){.grid{gap:22px}.app{padding:7px}.tile{aspect-ratio:1.32}.app h3{font-size:clamp(1.45rem,6.1cqw,1.9rem)}}
 /* The entrance overlays the real gallery, not a second, mock gallery. */
 main{position:relative}
 .has-scenes[data-scene=intro] .catalog,.has-scenes[data-scene=intro] footer,
@@ -97,25 +103,25 @@ main{position:relative}
 <span class="category" data-en="Quran & worship">القرآن والعبادات</span>
 <h3 data-en="Minhaj Al-Quran">منهاج القرآن</h3>
 <p data-en="Read the Quran, listen to recitations and revisit daily remembrance.">اقرأ المصحف، واستمع للتلاوات، وراجع أذكارك.</p>
-</div><a class="open" href="https://nanodevco-art.github.io/Alminhaj-legal/app/" data-ar-url="https://nanodevco-art.github.io/Alminhaj-legal/app/" data-en-url="https://nanodevco-art.github.io/Alminhaj-legal/app/en/" aria-label="صفحة منهاج القرآن" data-en-label="Open Minhaj Al-Quran"><span data-en="Visit app page">افتح صفحة التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
+</div><a class="open" href="https://nanodevco-art.github.io/Alminhaj-legal/app/" data-ar-url="https://nanodevco-art.github.io/Alminhaj-legal/app/" data-en-url="https://nanodevco-art.github.io/Alminhaj-legal/app/en/" aria-label="صفحة منهاج القرآن" data-en-label="Open Minhaj Al-Quran"><span data-en="Explore app">استكشف التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
 <article class="app" data-app="salarino"><div class="tile" aria-hidden="true"><div class="phones"><img class="phone" src="./media/salarino-ar-1.webp" data-ar-image="./media/salarino-ar-1.webp" data-en-image="./media/salarino-en-1.webp" alt="" loading="eager" decoding="async"><img class="phone" src="./media/salarino-ar-2.webp" data-ar-image="./media/salarino-ar-2.webp" data-en-image="./media/salarino-en-2.webp" alt="" loading="eager" decoding="async"></div></div><div class="app-copy">
 <span class="category" data-en="Personal finance">الميزانية</span>
 <h3 data-en="Salarino">سالارينو</h3>
 <p data-en="Track expenses and organize your monthly budget.">سجّل مصروفاتك ونظّم ميزانيتك الشهرية.</p>
-</div><a class="open" href="https://nanodevco-art.github.io/salarino-legal/app/" data-ar-url="https://nanodevco-art.github.io/salarino-legal/app/" data-en-url="https://nanodevco-art.github.io/salarino-legal/app/en.html" aria-label="صفحة سالارينو" data-en-label="Open Salarino"><span data-en="Visit app page">افتح صفحة التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
+</div><a class="open" href="https://nanodevco-art.github.io/salarino-legal/app/" data-ar-url="https://nanodevco-art.github.io/salarino-legal/app/" data-en-url="https://nanodevco-art.github.io/salarino-legal/app/en.html" aria-label="صفحة سالارينو" data-en-label="Open Salarino"><span data-en="Explore app">استكشف التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
 <article class="app" data-app="classbell"><div class="tile" aria-hidden="true"><div class="phones"><img class="phone" src="./media/classbell-ar-1.webp" data-ar-image="./media/classbell-ar-1.webp" data-en-image="./media/classbell-en-1.webp" alt="" loading="lazy" decoding="async"><img class="phone" src="./media/classbell-ar-2.webp" data-ar-image="./media/classbell-ar-2.webp" data-en-image="./media/classbell-en-2.webp" alt="" loading="lazy" decoding="async"></div></div><div class="app-copy">
 <span class="category" data-en="Education">تنظيم الحصص</span>
 <h3 data-en="Class Bell">جرس الحصة</h3>
 <p data-en="Organize recurring classes and track payments.">نظّم مواعيد الحصص المتكررة وتابع الدفعات.</p>
-</div><a class="open" href="https://nanodevco-art.github.io/classbell-legal/app/" data-ar-url="https://nanodevco-art.github.io/classbell-legal/app/" data-en-url="https://nanodevco-art.github.io/classbell-legal/app/en/" aria-label="صفحة جرس الحصة" data-en-label="Open Class Bell"><span data-en="Visit app page">افتح صفحة التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
+</div><a class="open" href="https://nanodevco-art.github.io/classbell-legal/app/" data-ar-url="https://nanodevco-art.github.io/classbell-legal/app/" data-en-url="https://nanodevco-art.github.io/classbell-legal/app/en/" aria-label="صفحة جرس الحصة" data-en-label="Open Class Bell"><span data-en="Explore app">استكشف التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
 <article class="app" data-app="awjaee"><div class="tile" aria-hidden="true"><div class="phones"><img class="phone" src="./media/awjaee-ar-1.webp" data-ar-image="./media/awjaee-ar-1.webp" data-en-image="./media/awjaee-en-1.webp" alt="" loading="lazy" decoding="async"><img class="phone" src="./media/awjaee-ar-2.webp" data-ar-image="./media/awjaee-ar-2.webp" data-en-image="./media/awjaee-en-2.webp" alt="" loading="lazy" decoding="async"></div></div><div class="app-copy">
 <span class="category" data-en="Daily tracking">المتابعة اليومية</span>
 <h3 data-en="Awjaee">أوجاعي</h3>
 <p data-en="Set medication reminders and log your doses.">اضبط تذكيرات الأدوية وسجّل جرعاتك.</p>
-</div><a class="open" href="https://nanodevco-art.github.io/awjaee-legal/app/" data-ar-url="https://nanodevco-art.github.io/awjaee-legal/app/" data-en-url="https://nanodevco-art.github.io/awjaee-legal/app/en/" aria-label="صفحة أوجاعي" data-en-label="Open Awjaee"><span data-en="Visit app page">افتح صفحة التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
+</div><a class="open" href="https://nanodevco-art.github.io/awjaee-legal/app/" data-ar-url="https://nanodevco-art.github.io/awjaee-legal/app/" data-en-url="https://nanodevco-art.github.io/awjaee-legal/app/en/" aria-label="صفحة أوجاعي" data-en-label="Open Awjaee"><span data-en="Explore app">استكشف التطبيق</span><span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
 </article>
 </div>
 </div>
