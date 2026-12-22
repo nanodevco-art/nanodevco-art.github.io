@@ -251,7 +251,9 @@ dialog .primary{width:100%}
 .js .intro .headline{position:relative}
 .js .intro .canvas-wrap{z-index:-1}
 .js .intro.zoom{position:absolute;inset:0;z-index:1;pointer-events:none}
-.zoom .gateway{filter:none}
+.zoom .gateway{filter:none;will-change:transform}
+.live #apps.moving .device{will-change:transform}
+.live #apps.moving .focus-pair{will-change:opacity}
 .zoom .primary{transition:none}
 @media(prefers-reduced-motion:no-preference){
   .intro:not(.zoom) .corner{animation:float-corner 2.8s ease-in-out infinite}
@@ -278,6 +280,7 @@ dialog .primary{width:100%}
   background:radial-gradient(ellipse at 49% 42%,#fffcf9 10%,transparent 64%),linear-gradient(132deg,#fcf9f4,#f2eff8 60%,#fff4ec);
   column-gap:clamp(14px,2vw,44px);
 }
+.live #apps.prepared[hidden]{display:grid!important;position:absolute;inset:0;overflow:clip;visibility:hidden;pointer-events:none}
 .live .film{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 .live #apps::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#faf9fcea,transparent 14%,transparent 70%,#f9f7fbcc 85%,#f9f7fb 100%);opacity:var(--caption,1)}
 .live #apps .canvas-wrap,.live .tile{display:none}
@@ -580,10 +583,16 @@ dialog .primary{width:100%}
 (() => {
 // A silk strip is defined by its two curved edges. Each colour stop
 // describes the light across its width, from the near hem to the far hem.
+const silkCache=new WeakMap();
 function paintSilk(canvas, sections) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const dpr = Math.min(devicePixelRatio || 1, 2, 2600 / canvas.clientWidth);
+  // Reuse the static silk when returning home or dismissing mobile toolbars.
+  const key=[canvas.clientWidth,canvas.clientHeight,dpr].join('/');
+  const cached=silkCache.get(canvas);
+  if(cached?.key===key && cached.sections===sections)return;
+  silkCache.set(canvas,{key,sections});
   canvas.width = Math.round(canvas.clientWidth * dpr);
   canvas.height = Math.round(canvas.clientHeight * dpr);
   ctx.scale(canvas.width / 1440, canvas.height / 900);
@@ -795,7 +804,12 @@ const themes=[
     ['#522344','#c15c88','#ffc3b6']
 ];
 function makeTrack(canvas) {
-  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});
+  // Only the moving 3D layer uses a smaller buffer on handsets. Text and
+  // foreground app screenshots are rendered by the browser at native density.
+  const handheld=matchMedia('(pointer:coarse), (max-width:600px)').matches;
+  const limited=handheld && (navigator.hardwareConcurrency<=4 || navigator.deviceMemory<=4);
+  let pixelBudget=limited?320000:handheld?610000:Infinity;
+  const gl=canvas.getContext('webgl2',{alpha:true,antialias:!handheld,premultipliedAlpha:true});
   if(!gl) return null;
   function shader(kind,source) {
     const obj=gl.createShader(kind);
@@ -813,6 +827,7 @@ function makeTrack(canvas) {
     uniform vec4 lens;
     uniform float directionX;
     uniform vec2 offset;
+    uniform float travel;
     out vec3 n;
     out vec2 coord;
     out float distanceZ;
@@ -820,7 +835,7 @@ function makeTrack(canvas) {
       vec3 v=camera*pos;
       float depth=lens.z-v.z;
       n=camera*normal;
-      coord=uv;
+      coord=vec2(travel+uv.x/lens.w,uv.y);
       distanceZ=-v.z;
       gl_Position=vec4(v.xy*lens.xy+offset*depth,depth*1.001-.5,depth);
       gl_Position.x*=directionX;
@@ -908,7 +923,7 @@ function makeTrack(canvas) {
   gl.useProgram(program);
   const uniform=name => gl.getUniformLocation(program,name);
   const docked=uniform('docked'),centerStop=uniform('centerStop');
-  const directionX=uniform('directionX');
+  const directionX=uniform('directionX'),travel=uniform('travel');
   const lens=uniform('lens'),camera=uniform('camera'),offset=uniform('offset');
   const buffer=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
@@ -922,8 +937,10 @@ function makeTrack(canvas) {
   // duplicate screenshots underneath the full-resolution images.
   const back=gl.createTexture();
   const W=1160,H=880;
+  const quality=handheld ? .5 : 1;
+  const tileW=W*quality,tileH=H*quality;
   const painted=document.createElement('canvas');
-  painted.width=W;painted.height=H;
+  painted.width=tileW;painted.height=tileH;
   const backing=painted.getContext('2d');
   gl.uniform1i(uniform('backplates'),1);
   const tex=gl.createTexture();
@@ -931,12 +948,17 @@ function makeTrack(canvas) {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
-  if(aniso) gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  if(aniso && !handheld) gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
   const surface=document.createElement('canvas');
-  surface.width=W*2;surface.height=H*2;
+  surface.width=tileW*2;surface.height=tileH*2;
   const brush=surface.getContext('2d');
+  brush.scale(quality,quality);
+  let uploadedLanguage=null;
   // Two whole screenshots mounted inside each rounded display.
   function upload() {
+    // Embedded images may deliver load events after the initial upload.
+    if(uploadedLanguage===english)return false;
+    const ready=photos.every(([im])=>im.complete && im.naturalWidth);
     cards.forEach((card,i)=>{
       const g=brush,[base,light,accent]=themes[i];
       g.save();
@@ -950,8 +972,8 @@ function makeTrack(canvas) {
         g.beginPath();g.ellipse(580,595,320+j*37,205+j*25,-.46,0,7);g.stroke();
       }
       g.globalAlpha=1;
-      backing.drawImage(surface,i%2*W,Math.floor(i/2)*H,W,H,
-        i%2*W/2,Math.floor(i/2)*H/2,W/2,H/2);
+      backing.drawImage(surface,i%2*tileW,Math.floor(i/2)*tileH,tileW,tileH,
+        i%2*tileW/2,Math.floor(i/2)*tileH/2,tileW/2,tileH/2);
       card.querySelectorAll('img').forEach((im,j)=>{
         if(!im.naturalWidth)return;
         const scale=Math.min(418/im.naturalWidth,(j?687:742)/im.naturalHeight);
@@ -962,7 +984,7 @@ function makeTrack(canvas) {
         function frame(pad,r,fill){
           g.beginPath();g.roundRect(-w/2-pad,-h/2-pad,w+pad*2,h+pad*2,r);g.fillStyle=fill;g.fill();
         }
-        g.shadowColor='#080715aa';g.shadowBlur=38;g.shadowOffsetY=19;
+        g.shadowColor='#080715aa';g.shadowBlur=38*quality;g.shadowOffsetY=19*quality;
         frame(12,43,'#c5c4cc');g.shadowColor='transparent';
         frame(10,42,'#35343a');frame(8,40,'#0b0b10');
         frame(0,31,'#11121a');g.clip();
@@ -978,14 +1000,20 @@ function makeTrack(canvas) {
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,painted);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.activeTexture(gl.TEXTURE0);
+    uploadedLanguage=ready?english:null;
+    return true;
   }
 
-  const HALF=970, STEP=.124, STRIDE=16;
+  const HALF=handheld?485:970, STEP=120.28/HALF, STRIDE=16;
+  let lastUnroll=-1,lastRadius=-1;
   const vertices=new Float32Array((HALF*2+1)*STRIDE);
   const {sin,cos,PI}=Math;
   // Integrate the tangent outwards from the point under the camera. The
   // unrolled shape keeps its arc length as it opens into an overhead S.
-  function mesh(position,unroll,radius,gap) {
+  function mesh(unroll,radius) {
+    // Sliding the texture along a fixed bend is a uniform change only.
+    if(unroll===lastUnroll && radius===lastRadius)return;
+    lastUnroll=unroll;lastRadius=radius;
     for(const dir of [-1,1]){
       let x=0,y=0,z=0,ox=0,oy=0,oz=0;
       for(let j=0;j<=HALF;j++){
@@ -993,20 +1021,21 @@ function makeTrack(canvas) {
         const yaw=d/radius*(1-unroll);
         const bend=smooth((Math.abs(d)-4.65)/13.8);
         const pitch=mix(-.248,-PI*bend,unroll);
-        const ax=cos(yaw)*cos(pitch),ay=sin(pitch),az=-sin(yaw)*cos(pitch);
+        const cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+        const ax=cy*cp,ay=sp,az=-sy*cp;
         if(j) {
           const q=.5*dir*STEP;
           x+=(ax+ox)*q;y+=(ay+oy)*q;z+=(az+oz)*q;
         }
         ox=ax;oy=ay;oz=az;
-        const vx=-cos(yaw)*sin(pitch),vy=cos(pitch),vz=sin(yaw)*sin(pitch);
+        const vx=-cy*sp,vy=cp,vz=sy*sp;
         let k=(HALF+j*dir)*STRIDE;
         for(let side=-1;side<=1;side+=2) {
           vertices[k++]=x+1.93*side*vx;
           vertices[k++]=y+1.93*side*vy;
           vertices[k++]=z+1.93*side*vz;
-          vertices[k++]=sin(yaw);vertices[k++]=0;vertices[k++]=cos(yaw);
-          vertices[k++]=position+d/gap;vertices[k++]=side;
+          vertices[k++]=sy;vertices[k++]=0;vertices[k++]=cy;
+          vertices[k++]=d;vertices[k++]=side;
         }
       }
     }
@@ -1022,14 +1051,43 @@ function makeTrack(canvas) {
     [3.64,.26,.325,-.37,0],
     [4.37,-.12,.26,.14,1]
   ];
-  function draw(position,arch=0,shot=0,phase=0) {
+  const stage=gallery.querySelector('.track-area');
+  let layout=null;
+  function invalidate(){layout=null;}
+  function measure(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
-    if(!w||!h)return;
-    const scale=Math.min(devicePixelRatio||1,2,2560/w,2680/h);
+    const pairWidth=focusPair.offsetWidth;
+    return {w,h,pairWidth,visible:stage.clientHeight,top:stage.offsetTop,
+      frames:screens.map(button=>({height:button.offsetHeight,
+        x:button.offsetLeft+button.offsetWidth/2-pairWidth/2}))};
+  }
+  function sizeBuffer(w,h){
+    const scale=Math.min(devicePixelRatio||1,2,2560/w,2680/h,Math.sqrt(pixelBudget/(w*h)));
     const cw=Math.round(w*scale),ch=Math.round(h*scale);
     if(canvas.width!==cw||canvas.height!==ch){
       canvas.width=cw;canvas.height=ch;gl.viewport(0,0,cw,ch);
     }
+  }
+  // Exercise the shader and allocate its buffer while the intro is still up.
+  // A tiny scissor avoids shading a full hidden frame.
+  function prime(){
+    const w=intro.clientWidth,h=intro.clientHeight;
+    if(!w||!h)return;
+    sizeBuffer(w,h);
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(canvas.width>>1,canvas.height>>1,4,4);
+    try{ draw(0,0,0,0,{w,h,visible:h,top:0,pairWidth:w,frames:[{},{}]}); }
+    finally{ gl.disable(gl.SCISSOR_TEST); }
+  }
+  function adapt(){
+    if(handheld)pixelBudget=Math.min(pixelBudget,300000);
+  }
+  let lastFocus,lastControls;
+  function draw(position,arch=0,shot=0,phase=0,preflight=null) {
+    if(!preflight && (!flight || !layout))layout=measure();
+    const {w,h,visible,top,frames,pairWidth}=preflight||layout;
+    if(!w||!h)return;
+    sizeBuffer(w,h);
     const dir=readingDirection();
     gl.uniform1f(directionX,dir);
     gl.frontFace(dir>0?gl.CW:gl.CCW);
@@ -1048,8 +1106,6 @@ function makeTrack(canvas) {
       -sr*cp, cr*cp, sp,
       -cr*sy+sr*cy*sp, -sr*sy-cr*cy*sp, cy*cp
     ]);
-    const stage=document.querySelector('.track-area');
-    const visible=stage.clientHeight;
     // Let the front screens come forward as the camera docks. They bypass
     // the WebGL atlas, perspective resampling and edge lighting at rest.
     const dock=smooth(arch/.109);
@@ -1057,15 +1113,19 @@ function makeTrack(canvas) {
     // When only one screenshot is visible, clear both thumbnails before
     // it reaches full size, including its otherwise exposed neighbour.
     const settled=1-smooth((arch-.032)/.055);
-    const left=screens[0].offsetHeight?focus:settled;
-    const right=screens[1].offsetHeight?focus:settled;
-    stage.style.setProperty('--focus',focus);
-    stage.style.setProperty('--controls',1-smooth(arch/.045));
+    const left=frames[0].height?focus:settled;
+    const right=frames[1].height?focus:settled;
+    if(!preflight){
+      const controls=1-smooth(arch/.045);
+      if(focus!==lastFocus)stage.style.setProperty('--focus',focus);
+      if(controls!==lastControls)stage.style.setProperty('--controls',controls);
+      lastFocus=focus;lastControls=controls;
+    }
     const resting=Math.min(w*.765/4.28,visible*.85/3.86);
-    const width=Math.min(w*.97,focusPair.offsetWidth+Math.min(252,Math.max(150,w*.285)));
+    const width=Math.min(w*.97,pairWidth+Math.min(252,Math.max(150,w*.285)));
     const halfWidth=Math.max(2.14,Math.min(3.46,width/(2*resting)));
     gl.uniform4f(docked,left,right,mix(2.14,halfWidth,settled),smooth(arch/.1));
-    const mid=stage.offsetTop+visible/2;
+    const mid=top+visible/2;
     const desired=Math.min(w/(pull*5.75),h/(pull*4.55));
     const pixels=1/mix(1/resting,1/Math.min(resting*.72,desired),arch);
     const distance=mix(10.5,15.5+pull*4,arch);
@@ -1076,9 +1136,9 @@ function makeTrack(canvas) {
       // of the corresponding screenshot on the moving strip.
       for(let i=0;i<screens.length;i++){
         const button=screens[i];
-        const height=button.offsetHeight;
+        const height=frames[i].height;
         if(!height)continue;
-        const nativeX=button.offsetLeft+button.offsetWidth/2-focusPair.offsetWidth/2;
+        const nativeX=frames[i].x;
         const mountedX=((i?1:-1)*.84+(Math.round(position)-position)*gap)*pixels;
         const mountedY=(i?.077:-.04)*pixels-mountedX*at(stopRoll);
         const angle=(i?.044:-.045)-at(stopRoll);
@@ -1086,18 +1146,19 @@ function makeTrack(canvas) {
         const scale=mix(1,ratio,dock);
         button.style.transform='translate('+((dir*mountedX-nativeX)*dock)+'px,'+(dock*mountedY)+'px) rotate('+(dir*angle*dock)+'rad) scale('+scale+')';
       }
-    }else if(!arch){
+    }else if(!arch && !preflight){
       screens.forEach(button=>button.style.transform='');
     }
 
     gl.uniform4f(lens,2*pixels*distance/w,2*pixels*distance/h,distance,gap);
     gl.uniform2f(offset,0,1-2*mix(mid,h*.5,arch)/h);
-    mesh(wrap(position,4),unroll,radius,gap);
+    gl.uniform1f(travel,wrap(position,4));
+    mesh(unroll,radius);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,(HALF*2+1)*2);
 
   }
-  return {upload,draw};
+  return {upload,draw,invalidate,prime,adapt};
 }
 const film=gallery.querySelector('.film');
 const gate=intro.querySelector('.gateway');
@@ -1108,24 +1169,25 @@ const viewer=document.querySelector('.viewer');
 const stageImage=viewer.querySelector('.big-picture');
 const zoomButton=viewer.querySelector('.more');
 let selectedShot=0;
-function shotTitle(index){
-  const title=cards[current].querySelector('h2').textContent;
+function shotTitle(index,app=current){
+  const title=cards[app].querySelector('h2').textContent;
   return title+(english?' — screenshot ':' — لقطة ')+(index+1);
 }
 function pickShot(index){
+  track?.invalidate();
   selectedShot=wrap(index,2);
   screens.forEach((button,i)=>button.classList.toggle('featured',i===selectedShot));
   switchShot.querySelector('span').textContent=(selectedShot+1)+' / 2';
 }
-function syncScreens(){
-  const originals=cards[current].querySelectorAll('.phone');
-  focusPair.style.setProperty('--base',themes[current][0]);
-  focusPair.style.setProperty('--light',themes[current][1]);
-  focusPair.style.setProperty('--ratio',[680/306,680/305,605/340,2][current]);
+function syncScreens(index=current){
+  const originals=cards[index].querySelectorAll('.phone');
+  focusPair.style.setProperty('--base',themes[index][0]);
+  focusPair.style.setProperty('--light',themes[index][1]);
+  focusPair.style.setProperty('--ratio',[680/306,680/305,605/340,2][index]);
   screens.forEach((button,i)=>{
     const photo=button.querySelector('img');
     if(photo.src!==originals[i].src)photo.src=originals[i].src;
-    button.ariaLabel=(english?'Enlarge ': 'تكبير ')+shotTitle(i);
+    button.ariaLabel=(english?'Enlarge ': 'تكبير ')+shotTitle(i,index);
   });
   pickShot(0);
 }
@@ -1180,14 +1242,14 @@ stageImage.onclick=event=>{
 
 
 let track=null,position=Math.max(0,current),flight=null,animation=0;
-let requestUpload=0,lap=0;
+let requestUpload=0,lap=0,pendingUpload=false;
 function refreshPhotos() {
   if(!track)return;
   cancelAnimationFrame(requestUpload);
   requestUpload=requestAnimationFrame(()=>{
     if(!track)return;
-    track.upload();
-    if(!flight && current>=0)track.draw(position);
+    if(flight){pendingUpload=true;return;}
+    if(track.upload() && current>=0)track.draw(position);
   });
 }
 function loadTrack(){
@@ -1195,6 +1257,14 @@ function loadTrack(){
   catch(error){console.warn('Ribbon preview unavailable',error);track=null;}
   root.classList.add('live');
   root.classList.toggle('no-gl',!track);
+  if(track && current<0 && !motion.matches){
+    requestAnimationFrame(()=>{
+      if(track && !flight && current<0){
+        track.prime();
+        prepareFirstStop();
+      }
+    });
+  }
 }
 film.addEventListener('webglcontextlost',e=>{
   e.preventDefault();track=null;root.classList.add('no-gl');
@@ -1210,6 +1280,14 @@ function draw(){
   const paths=scene===intro ? (mobile?mobileEntrance:entrance) : (mobile?mobileShowcase:showcase);
   paintSilk(scene.querySelector('.ribbon'),paths);
 }
+// Lay out the first stop before a tap. The hidden section remains inert
+// and clipped to the viewport, outside the introductory layout.
+function prepareFirstStop(){
+  if(!track || current>=0 || flight || motion.matches)return;
+  gallery.classList.add('prepared');
+  cards[0].hidden=false;
+  syncScreens(0);
+}
 function setCard(index){
   current=index;
   cards.forEach((card,i)=>{
@@ -1218,14 +1296,21 @@ function setCard(index){
     else selectors[i].removeAttribute('aria-current');
   });
   if(index>=0)syncScreens();
+  else if(gallery.classList.contains('prepared') && !flight)prepareFirstStop();
 }
+let lastCaption;
 function caption(f){
+  if(f===lastCaption)return;
+  lastCaption=f;
   gallery.style.setProperty('--caption',f);
   gallery.style.setProperty('--sink',(1-f)*12+'px');
 }
 function finish(){
   cancelAnimationFrame(animation);
-  const {index:to,focus}=flight;
+  const {index:to,focus,frames,slow}=flight;
+  // Adjust only at the stop, never reallocate buffers in mid-transition.
+  if(frames>=8 && slow>frames*.35)track?.adapt();
+  if(pendingUpload){pendingUpload=false;track?.upload();}
   flight=null;
   position=to;
   scene=to<0?intro:gallery;
@@ -1236,6 +1321,7 @@ function finish(){
   gallery.removeAttribute('aria-busy');
   intro.classList.remove('zoom');
   intro.style.clipPath='';
+  intro.style.visibility='';
   gate.style.transform='';
   gate.querySelector('.corner').removeAttribute('style');
   for(const el of intro.querySelectorAll('.headline > :not(.gateway)'))el.style.opacity='';
@@ -1245,25 +1331,34 @@ function finish(){
   screens.forEach(button=>button.style.transform='');
   if(focus)(to<0?intro.querySelector('.enter'):cards[to].querySelector('h2')).focus({preventScroll:true});
 }
+const corner=gate.querySelector('.corner');
+const headlineParts=[...intro.querySelectorAll('.headline > :not(.gateway)')];
 function throughLogo(p){
   const {cx,cy,size,w,h}=flight;
   // Cut a rounded opening through the actual entrance, then carry the
   // centre of the mark to the vanishing point of the first display.
+  if(p>=.85){intro.style.visibility='hidden';return;}
+  intro.style.visibility='';
   const move=smooth((p-.07)/.62);
   const dx=(w/2-cx)*move,dy=(h/2-cy)*move;
   const scale=1+(.9+Math.max(w,h)/(.51*size))*Math.pow(smooth(p/.85),3.5);
   gate.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
-  const corner=gate.querySelector('.corner');
   corner.style.transform='translate('+move*24+'px,'+(-move*24)+'px) rotate('+18*move+'deg)';
   corner.style.opacity=1-smooth((p-.26)/.25);
   const fade=1-smooth(p/.23);
-  for(const el of intro.querySelectorAll('.headline > :not(.gateway)'))el.style.opacity=fade;
+  for(const el of headlineParts)el.style.opacity=fade;
   const half=size*scale*.316*smooth((p-.08)/.24);
   const r=half*.4,x=cx+dx-half,y=cy+dy-half,b=y+2*half,e=x+2*half;
   const path='M0 0 H'+w+' V'+h+' H0 Z M'+(x+r)+' '+y+' H'+(e-r)+' Q'+e+' '+y+' '+e+' '+(y+r)+' V'+(b-r)+' Q'+e+' '+b+' '+(e-r)+' '+b+' H'+(x+r)+' Q'+x+' '+b+' '+x+' '+(b-r)+' V'+(y+r)+' Q'+x+' '+y+' '+(x+r)+' '+y+'Z';
   intro.style.clipPath='path(evenodd, "'+path+'")';
 }
 function fly(now){
+  if(!flight)return;
+  if(flight.last && !document.hidden && now-flight.last<250){
+    flight.frames++;
+    if(now-flight.last>36)flight.slow++;
+  }
+  flight.last=now;
   const {from,to,start,duration,shot}=flight;
   const t=clamp((now-start)/duration);
   if(t>=1){finish();return;}
@@ -1272,7 +1367,7 @@ function fly(now){
     throughLogo(p);
     const far=1-smooth((p-.32)/.68);
     const target=Math.max(from,to);
-    track?.draw(target-.77*far,far*.86,2,p);
+    if(p>.08)track?.draw(target-.77*far,far*.86,2,p);
     caption(smooth((p-.77)/.23));
   }else{
     // Stop travel and lens motion are independent. The camera pulls out
@@ -1321,6 +1416,8 @@ function show(index,focus=false,initial=false,direction=0){
     const box=gate.getBoundingClientRect();
     Object.assign(flight,{cx:box.left+box.width/2,cy:box.top+box.height/2,size:box.width,w:intro.offsetWidth,h:intro.offsetHeight});
   }
+  track.invalidate();
+  flight.frames=flight.slow=0;
   flight.start=performance.now();
   fly(flight.start);
 }
@@ -1336,6 +1433,7 @@ window.addEventListener('hashchange',()=>show(entry()));
 motion.addEventListener('change',()=>{if(flight)finish()});
 let resizeFrame;
 window.addEventListener('resize',()=>{
+  track?.invalidate();
   cancelAnimationFrame(resizeFrame);
   resizeFrame=requestAnimationFrame(()=>{
     if(!flight)draw();
@@ -1394,6 +1492,9 @@ window.addEventListener('touchmove',event => {
     touch=null;
   }
 },{passive:false});
+// Layout can also change after an embedded image or local font decodes.
+for(const button of screens)button.querySelector('img').addEventListener('load',()=>track?.invalidate());
+document.fonts.ready.then(()=>track?.invalidate());
 let saved;
 try { saved=localStorage.getItem('nanodev-language'); } catch {}
 translate((new URLSearchParams(location.search).get('lang') || saved)==='en');
