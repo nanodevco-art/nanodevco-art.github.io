@@ -258,7 +258,7 @@ dialog .primary{width:100%}
 .enter,.brand{touch-action:manipulation}
 .portal{display:contents}
 main.passing{isolation:isolate;overflow:hidden;height:var(--portal-h)}
-.passing .portal{
+:is(.passing,.staged) .portal{
   display:flex;align-items:center;justify-content:center;
   position:absolute;z-index:2;pointer-events:none;overflow:hidden;
   width:var(--diameter);height:var(--diameter);border-radius:16%;
@@ -266,11 +266,22 @@ main.passing{isolation:isolate;overflow:hidden;height:var(--portal-h)}
   top:calc((var(--portal-h) - var(--diameter))/2);
   background:radial-gradient(ellipse at 49% 42%,#fffcf9 10%,transparent 64%),linear-gradient(132deg,#fcf9f4,#f2eff8 60%,#fff4ec);transform-origin:center;will-change:transform;
 }
-.live .passing #apps{flex:none;width:var(--portal-w);height:var(--portal-h);background:transparent}
-.live .passing #apps::before{background:transparent}
+.live :is(.passing,.staged) #apps{flex:none;width:var(--portal-w);height:var(--portal-h);background:transparent}
+.live :is(.passing,.staged) #apps::before{inset-inline:calc((var(--portal-w) - var(--diameter))/2);will-change:opacity}
+.live .passing #apps::before{animation:reveal-caption var(--zoom-duration) ease both var(--zoom-direction)}
+@keyframes reveal-caption{0%,53%{opacity:0}90%,100%{opacity:1}}
 .passing .intro .gateway{visibility:hidden}
-.passing .zoom-mark{position:absolute;z-index:1;pointer-events:none;overflow:visible;stroke:none;will-change:transform}
+main .zoom-mark{position:absolute;z-index:1;pointer-events:none;overflow:visible;stroke:none;will-change:transform}
 .passing .intro .ribbon{animation:none}
+/* Prepare the same clipped and composited surfaces used by the first zoom.
+   The staged section stays inert, outside the document flow and tab order. */
+main.staged{overflow:hidden;isolation:isolate}
+.staged :is(.portal,.zoom-mark){opacity:.001;pointer-events:none}
+.live main.staged #apps.prepared[hidden]{visibility:visible;position:relative;inset:auto;overflow:visible}
+.staged :is(.film,.track-area){will-change:transform}
+.staged .headline,.staged :is(.details,.open,nav,.focus-pair,.magnify,.switch-shot){will-change:opacity}
+.staged .device{will-change:transform}
+.staged .selector::before{transition:none}
 @media(prefers-reduced-motion:no-preference){
   .intro:not(.zoom) .corner{animation:float-corner 2.8s ease-in-out infinite}
   @keyframes float-corner{0%,75%,100%{translate:0 0}35%{translate:4px -4px;rotate:6deg}}
@@ -314,7 +325,7 @@ main.passing{isolation:isolate;overflow:hidden;height:var(--portal-h)}
 .live nav{grid-area:2/2;align-self:center;justify-self:center;padding:0;margin:0;gap:12px}
 .live .step{background:#ffffff96}
 @media(hover:hover){.live .step:hover{background:var(--ink);color:white}}
-.live .film{mask-image:linear-gradient(transparent,#0003 calc(var(--bar)*.6),black calc(var(--bar)*1.28),black)}
+
 .live #apps.moving .track-area,.live #apps.moving nav,.live #apps.moving .open{pointer-events:none}
 @media(max-width:1020px) and (min-width:761px){
   .live #apps{grid-template-columns:1.5fr auto 1fr;column-gap:12px}
@@ -863,6 +874,7 @@ function makeTrack(canvas) {
     uniform sampler2D atlas;
     uniform sampler2D backplates;
     uniform vec4 docked;
+    uniform vec2 headerFade;
     uniform float centerStop;
     uniform vec4 lens;
     uniform float directionX;
@@ -934,6 +946,10 @@ function makeTrack(canvas) {
       }
       float haze=clamp(frost*.5+max(distanceZ-19.,0.)*.024,0.,1.);
       float opacity=(1.-haze)*smoothstep(0.,max(.001,fwidth(v)),rim);
+      // Same gradient as the original CSS mask, applied before compositing.
+      float y=(headerFade.x-gl_FragCoord.y)*headerFade.y;
+      float fade=.2*clamp(y/.6,0.,1.)+.8*clamp((y-.6)/.68,0.,1.);
+      opacity*=fade;
       color=vec4(silk*opacity,opacity);
     }`));
   gl.linkProgram(program);
@@ -941,6 +957,7 @@ function makeTrack(canvas) {
   gl.useProgram(program);
   const uniform=name => gl.getUniformLocation(program,name);
   const docked=uniform('docked'),centerStop=uniform('centerStop');
+  const headerFade=uniform('headerFade'),bar=document.querySelector('header');
   const directionX=uniform('directionX'),travel=uniform('travel');
   const lens=uniform('lens'),camera=uniform('camera'),offset=uniform('offset');
   const buffer=gl.createBuffer();
@@ -1075,7 +1092,7 @@ function makeTrack(canvas) {
   function measure(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const pairWidth=focusPair.offsetWidth;
-    return {w,h,pairWidth,visible:stage.clientHeight,top:stage.offsetTop,
+    return {w,h,pairWidth,barHeight:bar.offsetHeight,visible:stage.clientHeight,top:stage.offsetTop,
       frames:screens.map(button=>({height:button.offsetHeight,
         x:button.offsetLeft+button.offsetWidth/2-pairWidth/2}))};
   }
@@ -1103,10 +1120,11 @@ function makeTrack(canvas) {
   let lastFocus,lastControls;
   function draw(position,arch=0,shot=0,phase=0,preflight=null) {
     if(!preflight && (!flight || !layout))layout=measure();
-    const {w,h,visible,top,frames,pairWidth}=preflight||layout;
+    const {w,h,visible,top,frames,pairWidth,barHeight=1}=preflight||layout;
     if(!w||!h)return;
     sizeBuffer(w,h);
     const dir=readingDirection();
+    gl.uniform2f(headerFade,canvas.height,h/(canvas.height*Math.max(1,barHeight)));
     gl.uniform1f(directionX,dir);
     gl.frontFace(dir>0?gl.CW:gl.CCW);
     gl.uniform1f(centerStop,Math.round(wrap(position,4)));
@@ -1288,7 +1306,7 @@ function loadTrack(){
   }
 }
 film.addEventListener('webglcontextlost',e=>{
-  e.preventDefault();readyStop=null;track=null;root.classList.add('no-gl');
+  e.preventDefault();clearEntrance();readyStop=null;track=null;root.classList.add('no-gl');
   if(flight)finish();
   draw();
 });
@@ -1311,6 +1329,7 @@ function prepareFirstStop(){
   if(phoneZoom.matches && !gallery.offsetWidth)return;
   if(phoneZoom.matches){
     track.draw(0);
+    stageEntrance();
     readyStop={width:gallery.offsetWidth,height:gallery.offsetHeight,app:0,en:english};
   }
 }
@@ -1337,10 +1356,50 @@ const portal=gallery.parentElement;
 const phoneZoom=matchMedia('(pointer:coarse), (max-width:600px)');
 // Render one docked WebGL scene. A rounded layer scales out of the logo,
 // so even a busy main thread doesn't have to draw each step of the zoom.
+let preparedMark=null;
+function createMark(cx,cy,size){
+  const mark=document.createElementNS(gate.namespaceURI,'svg');
+  mark.classList.add('zoom-mark');
+  mark.setAttribute('viewBox','0 0 100 100');
+  mark.setAttribute('aria-hidden','true');
+  const markSize=size*3;
+  Object.assign(mark.style,{width:markSize+'px',height:markSize+'px',
+    left:(cx-markSize/2)+'px',top:(cy-markSize/2)+'px'});
+  for(const path of gate.querySelectorAll('path')){
+    const copy=path.cloneNode(false);
+    copy.removeAttribute('id');
+    mark.appendChild(copy);
+  }
+  mainStage.appendChild(mark);
+  return mark;
+}
+function sizePortal(w,h){
+  const diameter=Math.max(w,h)*1.12;
+  mainStage.style.setProperty('--portal-w',w+'px');
+  mainStage.style.setProperty('--portal-h',h+'px');
+  mainStage.style.setProperty('--diameter',diameter+'px');
+  return diameter;
+}
+function stageEntrance(){
+  if(!phoneZoom.matches || !portal.animate)return;
+  const r=gate.getBoundingClientRect();
+  sizePortal(intro.offsetWidth,intro.offsetHeight);
+  preparedMark?.remove();
+  preparedMark=createMark(r.left+r.width/2,r.top+r.height/2,r.width);
+  gallery.inert=true;
+  selectors[0].setAttribute('aria-current','true');
+  mainStage.classList.add('staged');
+}
+function clearEntrance(){
+  preparedMark?.remove();
+  preparedMark=null;
+  mainStage.classList.remove('staged');
+  gallery.inert=false;
+}
 function mobileZoom(){
   const transition=flight;
   const {w,h,cx,cy,size,from,duration}=transition;
-  const diameter=Math.max(w,h)*1.12;
+  const diameter=sizePortal(w,h);
   const dx=cx-w/2,dy=cy-h/2;
   const timing={duration,fill:'both',direction:from<0?'normal':'reverse'};
   const animations=transition.layers=[];
@@ -1356,10 +1415,8 @@ function mobileZoom(){
   ];
   const transform=(x,y,k)=>'translate3d('+x+'px,'+y+'px,0) scale('+k+')';
   const app=Math.max(from,transition.to);
-  const style=mainStage.style;
-  style.setProperty('--portal-w',w+'px');
-  style.setProperty('--portal-h',h+'px');
-  style.setProperty('--diameter',diameter+'px');
+  mainStage.style.setProperty('--zoom-duration',duration+'ms');
+  mainStage.style.setProperty('--zoom-direction',timing.direction);
   mainStage.classList.add('passing');
   caption(1);
   if(!readyStop || readyStop.width!==w || readyStop.height!==h ||
@@ -1369,20 +1426,9 @@ function mobileZoom(){
     offset,opacity:offset===0?0:1,
     transform:transform(dx*(1-move),dy*(1-move),span/diameter)
   })));
-  // Rasterize a larger copy of the vector outline so scaling stays sharp.
-  const mark=transition.mark=document.createElementNS(gate.namespaceURI,'svg');
-  mark.classList.add('zoom-mark');
-  mark.setAttribute('viewBox','0 0 100 100');
-  mark.setAttribute('aria-hidden','true');
+  const mark=transition.mark=preparedMark||createMark(cx,cy,size);
   const markSize=size*3;
-  Object.assign(mark.style,{width:markSize+'px',height:markSize+'px',
-    left:(cx-markSize/2)+'px',top:(cy-markSize/2)+'px'});
-  for(const path of gate.querySelectorAll('path')){
-    const copy=path.cloneNode(false);
-    copy.removeAttribute('id');
-    mark.appendChild(copy);
-  }
-  mainStage.appendChild(mark);
+  preparedMark=null;
   animate(mark,stops.map(([offset,move,span])=>({
     offset,transform:transform(-dx*move,-dy*move,span/(markSize*.62))
   })));
@@ -1417,7 +1463,7 @@ function finish(){
     film.style.transformOrigin='';
     flight.mark.remove();
     mainStage.classList.remove('passing');
-    for(const key of ['--portal-w','--portal-h','--diameter'])mainStage.style.removeProperty(key);
+    for(const key of ['--portal-w','--portal-h','--diameter','--zoom-duration','--zoom-direction'])mainStage.style.removeProperty(key);
   }
   const {index:to,focus,frames,slow}=flight;
   // Adjust only at the stop, never reallocate buffers in mid-transition.
@@ -1512,11 +1558,14 @@ function show(index,focus=false,initial=false,direction=0){
   const shot=wrap(Math.min(from,destination)+lap,4);
   if(!zoom && destination>=4)lap=wrap(lap+1,4);
   flight={index,zoom,from,to:destination,focus,shot,duration:zoom?1450:[1250,1020,1490,1610][shot]};
+  if(!initial && (!phoneZoom.matches || motion.matches || !track))clearEntrance();
   if(initial || motion.matches || !track) {
     finish();return;
   }
   cancelAnimationFrame(resizeFrame);
   window.scrollTo(0,0);
+  mainStage.classList.remove('staged');
+  gallery.inert=false;
   gallery.classList.add('moving');
   gallery.setAttribute('aria-busy','true');
   if(zoom){
@@ -1547,13 +1596,22 @@ steps.forEach(button=>button.onclick=()=>step(Number(button.dataset.step)));
 document.querySelector('.brand').onclick=e=>{e.preventDefault();show(-1,e.detail===0)};
 document.querySelector('.enter').onclick=e=>{e.preventDefault();show(0,e.detail===0)};
 window.addEventListener('hashchange',()=>show(entry()));
-motion.addEventListener('change',()=>{if(flight)finish()});
+motion.addEventListener('change',()=>{
+  if(flight)finish();
+  if(motion.matches)clearEntrance();
+  else if(current<0)prepareFirstStop();
+});
 let resizeFrame;
 window.addEventListener('resize',()=>{
   track?.invalidate();
   cancelAnimationFrame(resizeFrame);
   resizeFrame=requestAnimationFrame(()=>{
-    if(!flight){readyStop=null;draw();}
+    if(!flight){
+      readyStop=null;
+      clearEntrance();
+      draw();
+      if(current<0)prepareFirstStop();
+    }
     else if(flight.zoom && (intro.offsetWidth!==flight.w || intro.offsetHeight!==flight.h))finish();
   });
 });
