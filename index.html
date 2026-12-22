@@ -255,6 +255,22 @@ dialog .primary{width:100%}
 .live #apps.moving .device{will-change:transform}
 .live #apps.moving .focus-pair{will-change:opacity}
 .zoom .primary{transition:none}
+.enter,.brand{touch-action:manipulation}
+.portal{display:contents}
+main.passing{isolation:isolate;overflow:hidden;height:var(--portal-h)}
+.passing .portal{
+  display:flex;align-items:center;justify-content:center;
+  position:absolute;z-index:2;pointer-events:none;overflow:hidden;
+  width:var(--diameter);height:var(--diameter);border-radius:16%;
+  left:calc((var(--portal-w) - var(--diameter))/2);
+  top:calc((var(--portal-h) - var(--diameter))/2);
+  background:radial-gradient(ellipse at 49% 42%,#fffcf9 10%,transparent 64%),linear-gradient(132deg,#fcf9f4,#f2eff8 60%,#fff4ec);transform-origin:center;will-change:transform;
+}
+.live .passing #apps{flex:none;width:var(--portal-w);height:var(--portal-h);background:transparent}
+.live .passing #apps::before{background:transparent}
+.passing .intro .gateway{visibility:hidden}
+.passing .zoom-mark{position:absolute;z-index:1;pointer-events:none;overflow:visible;stroke:none;will-change:transform}
+.passing .intro .ribbon{animation:none}
 @media(prefers-reduced-motion:no-preference){
   .intro:not(.zoom) .corner{animation:float-corner 2.8s ease-in-out infinite}
   @keyframes float-corner{0%,75%,100%{translate:0 0}35%{translate:4px -4px;rotate:6deg}}
@@ -460,6 +476,7 @@ dialog .primary{width:100%}
       <a class="primary enter" href="#apps"><span data-en="Explore our apps">استكشف تطبيقاتنا</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
+  <div class="portal">
   <section id="apps" class="scene" aria-label="مكتبة التطبيقات" data-en-label="App library">
     <div class="canvas-wrap"><canvas class="ribbon" aria-hidden="true"></canvas></div>
     <canvas class="film" aria-hidden="true"></canvas>
@@ -548,6 +565,7 @@ dialog .primary{width:100%}
       <button class="step" type="button" data-step="1" aria-label="التطبيق التالي" data-en-label="Next app"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </nav>
   </section>
+  </div>
 </main>
 <dialog aria-labelledby="contact-title">
   <button type="button" class="close" aria-label="إغلاق" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -1249,7 +1267,10 @@ function refreshPhotos() {
   requestUpload=requestAnimationFrame(()=>{
     if(!track)return;
     if(flight){pendingUpload=true;return;}
-    if(track.upload() && current>=0)track.draw(position);
+    if(track.upload()){
+      if(current>=0)track.draw(position);
+      else if(gallery.classList.contains('prepared'))prepareFirstStop();
+    }
   });
 }
 function loadTrack(){
@@ -1260,14 +1281,14 @@ function loadTrack(){
   if(track && current<0 && !motion.matches){
     requestAnimationFrame(()=>{
       if(track && !flight && current<0){
-        track.prime();
+        if(!phoneZoom.matches)track.prime();
         prepareFirstStop();
       }
     });
   }
 }
 film.addEventListener('webglcontextlost',e=>{
-  e.preventDefault();track=null;root.classList.add('no-gl');
+  e.preventDefault();readyStop=null;track=null;root.classList.add('no-gl');
   if(flight)finish();
   draw();
 });
@@ -1287,6 +1308,11 @@ function prepareFirstStop(){
   gallery.classList.add('prepared');
   cards[0].hidden=false;
   syncScreens(0);
+  if(phoneZoom.matches && !gallery.offsetWidth)return;
+  if(phoneZoom.matches){
+    track.draw(0);
+    readyStop={width:gallery.offsetWidth,height:gallery.offsetHeight,app:0,en:english};
+  }
 }
 function setCard(index){
   current=index;
@@ -1305,8 +1331,94 @@ function caption(f){
   gallery.style.setProperty('--caption',f);
   gallery.style.setProperty('--sink',(1-f)*12+'px');
 }
+let readyStop=null;
+const mainStage=intro.parentElement;
+const portal=gallery.parentElement;
+const phoneZoom=matchMedia('(pointer:coarse), (max-width:600px)');
+// Render one docked WebGL scene. A rounded layer scales out of the logo,
+// so even a busy main thread doesn't have to draw each step of the zoom.
+function mobileZoom(){
+  const transition=flight;
+  const {w,h,cx,cy,size,from,duration}=transition;
+  const diameter=Math.max(w,h)*1.12;
+  const dx=cx-w/2,dy=cy-h/2;
+  const timing={duration,fill:'both',direction:from<0?'normal':'reverse'};
+  const animations=transition.layers=[];
+  function animate(el,frames){
+    const anim=el.animate(frames,timing);
+    animations.push(anim);
+    return anim;
+  }
+  // The opening and the edge of the logo share their centre and scale.
+  const stops=[
+    [0,0,size*.62],[.12,.18,size*.81],[.29,.63,diameter*.21],
+    [.50,.95,diameter*.56],[.72,1,diameter*.94],[.85,1,diameter],[1,1,diameter]
+  ];
+  const transform=(x,y,k)=>'translate3d('+x+'px,'+y+'px,0) scale('+k+')';
+  const app=Math.max(from,transition.to);
+  const style=mainStage.style;
+  style.setProperty('--portal-w',w+'px');
+  style.setProperty('--portal-h',h+'px');
+  style.setProperty('--diameter',diameter+'px');
+  mainStage.classList.add('passing');
+  caption(1);
+  if(!readyStop || readyStop.width!==w || readyStop.height!==h ||
+     readyStop.app!==app || readyStop.en!==english)track.draw(app);
+  readyStop=null;
+  const opening=animate(portal,stops.map(([offset,move,span])=>({
+    offset,opacity:offset===0?0:1,
+    transform:transform(dx*(1-move),dy*(1-move),span/diameter)
+  })));
+  // Rasterize a larger copy of the vector outline so scaling stays sharp.
+  const mark=transition.mark=document.createElementNS(gate.namespaceURI,'svg');
+  mark.classList.add('zoom-mark');
+  mark.setAttribute('viewBox','0 0 100 100');
+  mark.setAttribute('aria-hidden','true');
+  const markSize=size*3;
+  Object.assign(mark.style,{width:markSize+'px',height:markSize+'px',
+    left:(cx-markSize/2)+'px',top:(cy-markSize/2)+'px'});
+  for(const path of gate.querySelectorAll('path')){
+    const copy=path.cloneNode(false);
+    copy.removeAttribute('id');
+    mark.appendChild(copy);
+  }
+  mainStage.appendChild(mark);
+  animate(mark,stops.map(([offset,move,span])=>({
+    offset,transform:transform(-dx*move,-dy*move,span/(markSize*.62))
+  })));
+  animate(mark.querySelector('.corner'),[{opacity:1},{offset:.25,opacity:0},{opacity:0}]);
+  animate(intro.querySelector('.headline'),[
+    {opacity:1},{offset:.22,opacity:0},{opacity:0}
+  ]);
+  // Bring the original photos forward after the ribbon enters the opening.
+  const stage=gallery.querySelector('.track-area');
+  film.style.transformOrigin='50% '+(stage.offsetTop+stage.offsetHeight/2)+'px';
+  animate(stage,[
+    {opacity:0,transform:'scale(1.5)'},{offset:.18,opacity:1,transform:'scale(1.55)',easing:'cubic-bezier(.32,.01,.35,.9)'},
+    {offset:.81,opacity:1,transform:'none'},{opacity:1,transform:'none'}
+  ]);
+  const tilt=readingDirection()*8;
+  animate(film,[
+    {transform:'rotate('+tilt+'deg) scale(2.85)'},
+    {offset:.34,transform:'rotate('+tilt*.65+'deg) scale(2.45)'},
+    {offset:.56,transform:'rotate('+tilt*.32+'deg) scale(1.72)'},
+    {offset:.73,transform:'rotate('+tilt*.06+'deg) scale(1.085)'},
+    {offset:.86,transform:'none'},{transform:'none'}
+  ]);
+  for(const el of [switchShot,gallery.querySelector('.magnify'),cards[app].querySelector('.details'),cards[app].querySelector('.open'),gallery.querySelector('nav')]){
+    animate(el,[{opacity:0},{offset:.67,opacity:0},{opacity:1}]);
+  }
+  opening.onfinish=()=>{if(flight===transition)finish();};
+}
 function finish(){
   cancelAnimationFrame(animation);
+  if(flight.layers){
+    for(const anim of flight.layers)anim.cancel();
+    film.style.transformOrigin='';
+    flight.mark.remove();
+    mainStage.classList.remove('passing');
+    for(const key of ['--portal-w','--portal-h','--diameter'])mainStage.style.removeProperty(key);
+  }
   const {index:to,focus,frames,slow}=flight;
   // Adjust only at the stop, never reallocate buffers in mid-transition.
   if(frames>=8 && slow>frames*.35)track?.adapt();
@@ -1418,6 +1530,11 @@ function show(index,focus=false,initial=false,direction=0){
   }
   track.invalidate();
   flight.frames=flight.slow=0;
+  if(zoom && phoneZoom.matches && typeof portal.animate==='function'){
+    flight.duration=from<0?880:720;
+    mobileZoom();
+    return;
+  }
   flight.start=performance.now();
   fly(flight.start);
 }
@@ -1436,7 +1553,7 @@ window.addEventListener('resize',()=>{
   track?.invalidate();
   cancelAnimationFrame(resizeFrame);
   resizeFrame=requestAnimationFrame(()=>{
-    if(!flight)draw();
+    if(!flight){readyStop=null;draw();}
     else if(flight.zoom && (intro.offsetWidth!==flight.w || intro.offsetHeight!==flight.h))finish();
   });
 });
