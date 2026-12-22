@@ -130,8 +130,6 @@ dialog .primary{width:100%}
 .socials:not(:empty){margin-top:22px;justify-content:center;gap:18px;flex-wrap:wrap;font-weight:650}
 @media(hover:hover){
   #contact:hover,.step:enabled:hover,.close:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-  .phones:hover .phone:first-child{translate:-1.5% -2%;rotate:-1deg}
-  .phones:hover .phone:last-child{translate:1.5% 1%;rotate:1deg}
   .primary:hover{transform:translateY(-3px);background:#2a2833;box-shadow:0 9px 20px #2118362b}
   .selector:hover::before{background:var(--ember)}
   #language:hover,.address a:hover,.socials a:hover{color:#6354ac}
@@ -503,7 +501,7 @@ dialog .primary{width:100%}
         <div class="details"><div class="meta"><span dir="ltr" class="number">02 / 04</span>
           <span class="category" data-en="Personal finance">الميزانية</span></div>
         <h2 id="salarino-title" tabindex="-1" data-en="Salarino">سالارينو</h2>
-        <p data-en="Track expenses and organize your monthly budget.">سجّل مصروفاتك ونظّم ميزانيتك الشهرية.</p>
+        <p data-en="Track spending, manage a savings circle and split bills.">تابع مصروفاتك، ونظّم جمعيتك، وقسّم الفاتورة.</p>
         </div>
         <a class="primary open" href="https://nanodevco-art.github.io/salarino-legal/app/" data-ar-url="https://nanodevco-art.github.io/salarino-legal/app/" data-en-url="https://nanodevco-art.github.io/salarino-legal/app/en.html" aria-label="صفحة سالارينو" data-en-label="Open Salarino"><span data-en="Explore app">استكشف التطبيق</span><svg class="diagonal" aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
@@ -535,7 +533,7 @@ dialog .primary{width:100%}
         <div class="details"><div class="meta"><span dir="ltr" class="number">04 / 04</span>
           <span class="category" data-en="Daily tracking">المتابعة اليومية</span></div>
         <h2 id="awjaee-title" tabindex="-1" data-en="Awjaee">أوجاعي</h2>
-        <p data-en="Set medication reminders and log your doses.">اضبط تذكيرات الأدوية وسجّل جرعاتك.</p>
+        <p data-en="Track medications, doses, cycles and pregnancy.">تابع أدويتك وجرعاتك ومواعيد الدورة والحمل.</p>
         </div>
         <a class="primary open" href="https://nanodevco-art.github.io/awjaee-legal/app/" data-ar-url="https://nanodevco-art.github.io/awjaee-legal/app/" data-en-url="https://nanodevco-art.github.io/awjaee-legal/app/en/" aria-label="صفحة أوجاعي" data-en-label="Open Awjaee"><span data-en="Explore app">استكشف التطبيق</span><svg class="diagonal" aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
@@ -714,7 +712,8 @@ let english = false;
 // Increasing app indices follow the reading direction. Only horizontal
 // movement changes sign. Wheel-down always advances to the next app.
 const readingDirection = () => english ? 1 : -1;
-let current = location.hash === '#apps' ? 0 : -1;
+const entry = () => /^#app-[1-4]$/.test(location.hash) ? Number(location.hash.slice(-1))-1 : location.hash==='#apps'?0:-1;
+let current = entry();
 let scene = current < 0 ? intro : gallery;
 const selectors = cards.map((card,index) => {
   const button = document.createElement('button');
@@ -1241,7 +1240,7 @@ function finish(){
   gate.querySelector('.corner').removeAttribute('style');
   for(const el of intro.querySelectorAll('.headline > :not(.gateway)'))el.style.opacity='';
   caption(1);
-  if(to<0 && location.hash==='#apps')history.replaceState(null,'','#top');
+  if(to<0 && entry()>=0)history.replaceState(null,'','#top');
   draw();
   screens.forEach(button=>button.style.transform='');
   if(focus)(to<0?intro.querySelector('.enter'):cards[to].querySelector('h2')).focus({preventScroll:true});
@@ -1333,7 +1332,7 @@ function step(delta,focus=false){
 steps.forEach(button=>button.onclick=()=>step(Number(button.dataset.step)));
 document.querySelector('.brand').onclick=e=>{e.preventDefault();show(-1,e.detail===0)};
 document.querySelector('.enter').onclick=e=>{e.preventDefault();show(0,e.detail===0)};
-window.addEventListener('hashchange',()=>show(location.hash==='#apps'?0:-1));
+window.addEventListener('hashchange',()=>show(entry()));
 motion.addEventListener('change',()=>{if(flight)finish()});
 let resizeFrame;
 window.addEventListener('resize',()=>{
@@ -1397,7 +1396,7 @@ window.addEventListener('touchmove',event => {
 },{passive:false});
 let saved;
 try { saved=localStorage.getItem('nanodev-language'); } catch {}
-translate(saved==='en');
+translate((new URLSearchParams(location.search).get('lang') || saved)==='en');
 root.classList.add('js');
 loadTrack();
 show(current,false,true);
